@@ -1,13 +1,18 @@
+import os
 import sys
 import pandas as pd
 import networkx as nx
 
 WALK_SPEED_M_PER_MIN = 80
 
-EDGES_FILE = sys.argv[1] if len(sys.argv) > 1 else "edges.csv"
-print("Loading", EDGES_FILE)
+DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 
-nodes = pd.read_csv("nodes.csv")
+EDGES_FILE = sys.argv[1] if len(sys.argv) > 1 else "edges.csv"
+if not os.path.exists(EDGES_FILE):          # a plain name like "edges_test.csv"
+    EDGES_FILE = os.path.join(DATA_DIR, EDGES_FILE)
+print("Loading", os.path.relpath(EDGES_FILE))
+
+nodes = pd.read_csv(os.path.join(DATA_DIR, "nodes.csv"))
 edges = pd.read_csv(EDGES_FILE)
 ids = set(nodes["id"])
 
@@ -46,6 +51,23 @@ def check_input(start, goal):
     return None
 
 
+def dfs_path(G, start, goal):
+    """Depth-first search: go as deep as possible along one path first."""
+    stack = [(start, [start])]          # (current place, route so far)
+    visited = set()
+    while stack:
+        node, path = stack.pop()        # take the LAST added = go deep first
+        if node == goal:
+            return path
+        if node in visited:
+            continue
+        visited.add(node)
+        for nb in G.neighbors(node):
+            if nb not in visited:
+                stack.append((nb, path + [nb]))
+    return None
+
+
 def run_all(start, goal):
     message = check_input(start, goal)
     if message:
@@ -53,6 +75,7 @@ def run_all(start, goal):
         return
     paths = [
         ("BFS", nx.shortest_path(G, start, goal)),
+        ("DFS", dfs_path(G, start, goal)),
         ("Dijkstra", nx.dijkstra_path(G, start, goal, weight="weight")),
         ("A*", nx.astar_path(G, start, goal, heuristic=lambda a, b: 0, weight="weight")),
     ]
