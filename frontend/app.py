@@ -1,17 +1,17 @@
 """Campus Route Finder - Streamlit interface.
 
-Run from the main project folder with:  streamlit run frontend/app.py
-Uses the graph, rules and input check from route_finder1.py.
+Uses the graph, data checks, A* estimate, DFS and input check from route_finder1.py
+(which reads data/nodes.csv and data/edges.csv).
 """
 import contextlib
 import io
 import os
 import sys
 
-# app.py lives in frontend/, the route finder and the CSV files in the main folder.
+# app.py lives in frontend/, route_finder1.py in the main folder, the CSV files in data/.
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)   # so "import route_finder1" finds the main folder
-os.chdir(ROOT)             # so nodes.csv and edges.csv are read from the main folder
+os.chdir(ROOT)
 
 import matplotlib.pyplot as plt
 import networkx as nx
@@ -37,7 +37,10 @@ label = lambda n: f"{names[n]}  ({n})"
 col1, col2 = st.columns(2)
 start = col1.selectbox("Start", options, index=options.index("J01"), format_func=label)
 goal = col2.selectbox("Destination", options, index=options.index("N05"), format_func=label)
-algos = st.multiselect("Algorithms", ["BFS", "Dijkstra", "A*"], default=["BFS", "Dijkstra", "A*"])
+ALL = ["BFS", "DFS", "Dijkstra", "A*"]
+algos = st.multiselect("Algorithms", ALL, default=ALL)
+st.caption("BFS = fewest walkways · DFS = goes deep first (any route) · "
+           "Dijkstra = shortest distance · A* = shortest distance, guided by the straight-line distance")
 
 def short(n):
     """Short label for the map: building number, or the full short name."""
@@ -48,9 +51,11 @@ def short(n):
 def find(name):
     if name == "BFS":
         return nx.shortest_path(G, start, goal)
+    if name == "DFS":
+        return rf.dfs_path(G, start, goal)
     if name == "Dijkstra":
         return nx.dijkstra_path(G, start, goal, weight="weight")
-    return nx.astar_path(G, start, goal, heuristic=lambda a, b: 0, weight="weight")
+    return nx.astar_path(G, start, goal, heuristic=rf.straight_line, weight="weight")
 
 if st.button("Find route", type="primary"):
     message = rf.check_input(start, goal)
@@ -79,20 +84,25 @@ if st.button("Find route", type="primary"):
 
         # ---------- Map of the graph ----------
         st.subheader("Route on the campus graph")
-        st.caption("Layout is schematic (positions are not real map positions yet).")
-        pos = nx.kamada_kawai_layout(G, weight=None)
-        fig, ax = plt.subplots(figsize=(10, 6))
+        st.caption("Positions come from the real latitude/longitude of each location "
+                   "(a few circles are moved slightly so they do not overlap).")
+        NUDGE = {"N17": (-7.0, -4.1), "N18": (7.0, 4.1), "N09": (-12, 0), "N15": (8, -4)}
+        pos = {n: (rf.XY[n][0] + NUDGE.get(n, (0, 0))[0],
+                   rf.XY[n][1] + NUDGE.get(n, (0, 0))[1]) for n in G}
+        fig, ax = plt.subplots(figsize=(11, 8))
         nx.draw_networkx_edges(G, pos, ax=ax, edge_color="#c8d3d6", width=1.5)
-        nx.draw_networkx_nodes(G, pos, ax=ax, node_color="#e6f0ef", edgecolors="#1e4e5c", node_size=350)
-        colors = {"BFS": "#e07b39", "Dijkstra": "#1e4e5c", "A*": "#5aa469"}
+        nx.draw_networkx_nodes(G, pos, ax=ax, node_color="#e6f0ef", edgecolors="#1e4e5c", node_size=300)
+        colors = {"BFS": "#e07b39", "DFS": "#9b59b6", "Dijkstra": "#1e4e5c", "A*": "#5aa469"}
+        widths = [8, 6, 4, 2]
         for k, (name, path, _) in enumerate(results):
             edges = list(zip(path, path[1:]))
             nx.draw_networkx_edges(G, pos, edgelist=edges, ax=ax, edge_color=colors[name],
-                                   width=6 - 2 * k, label=name)
+                                   width=widths[k], label=name)
         nx.draw_networkx_nodes(G, pos, nodelist=[start, goal], ax=ax, node_color="#f4c542",
                                edgecolors="#1e4e5c", node_size=500)
         nx.draw_networkx_labels(G, pos, labels={n: short(n) for n in G}, ax=ax, font_size=8)
         ax.legend(loc="lower left")
+        ax.set_aspect("equal")
         ax.axis("off")
         st.pyplot(fig)
 
