@@ -1,6 +1,8 @@
-"""Week 5 controlled experiment: A* (AI component) vs BFS (non-AI baseline), DFS and Dijkstra.
+"""Week 4 evaluation: A* (AI component) vs BFS (non-AI baseline), DFS and Dijkstra.
 
-Every algorithm gets the same graph, the same test routes and the same metrics.
+Every algorithm gets the same graph, the same 741 test routes (every pair of locations)
+and the same metrics. Week 4 reports the as_measured results; the consistent variant
+is kept for the Week 5 controlled experiment.
 The experiment runs on two versions of the data:
   as_measured  - data/edges.csv exactly as measured in Google Maps
   consistent   - the same, but every walkway shorter than the straight line between its
@@ -18,9 +20,24 @@ from datetime import date
 
 import pandas as pd
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+def find_project_root():
+    """Go up from this file until the folder that contains data/nodes.csv is found,
+    so the script works wherever it is placed (experiment/ or week4/experiment/)."""
+    folder = os.path.dirname(os.path.abspath(__file__))
+    while True:
+        if os.path.exists(os.path.join(folder, "data", "nodes.csv")):
+            return folder
+        parent = os.path.dirname(folder)
+        if parent == folder:
+            raise FileNotFoundError("data/nodes.csv not found above " + __file__)
+        folder = parent
+
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = find_project_root()
 DATA = os.path.join(ROOT, "data")
-OUT = os.path.join(ROOT, "experiment", "results")
+OUT = os.path.join(HERE, "results")
 WALK_SPEED_M_PER_MIN = 80
 REPEATS = 5   # each search is timed 5 times; the median is kept
 
@@ -48,8 +65,11 @@ def build_graph(edges, xy, variant):
     graph = {}
     changed = []
     for r in edges.itertuples():
-        a, b, d = r._1, r.to, float(r.distance_m)
-        if str(r.blocked).strip().lower() == "true":
+        a, b, d = r._1, r.to, float(r.distance_m) if pd.notna(r.distance_m) else 0.0
+        # same data checks as route_finder1.py: skip blocked, missing, zero or duplicate walkways
+        if str(r.blocked).strip().lower() == "true" or pd.isna(r.distance_m) or d <= 0:
+            continue
+        if any(nb == b for nb, _ in graph.get(a, [])):
             continue
         s = straight(xy, a, b)
         if variant == "consistent" and d < s:
@@ -225,7 +245,7 @@ def main():
         "date": date.today().isoformat(),
         "dataset": {"nodes": len(nodes), "walkways": len(edges), "files": ["data/nodes.csv", "data/edges.csv"]},
         "test_set": {"routes": len(pairs), "definition": "every unordered pair of different locations",
-                     "named_tests": NAMED_TESTS and {v: f"{k[0]} -> {k[1]}" for k, v in NAMED_TESTS.items()}},
+                     "named_tests": {v: f"{k[0]} -> {k[1]}" for k, v in NAMED_TESTS.items()}},
         "variants": {"as_measured": "data/edges.csv unchanged",
                      "consistent": "walkways shorter than the straight line raised to it",
                      "walkways_changed_in_consistent": [
@@ -249,14 +269,43 @@ def main():
     with open(os.path.join(OUT, "config.json"), "w", encoding="utf-8") as f:
         json.dump(config, f, indent=2, ensure_ascii=False)
 
+    week4 = comp[comp["variant"] == "as_measured"][
+        ["algorithm", "role", "routes", "shortest_found_pct", "mean_extra_m", "mean_nodes_expanded"]]
+    week4.to_csv(os.path.join(OUT, "week4_results.csv"), index=False)
+    save_chart(week4)
+
     pd.set_option("display.width", 200)
     print("Test routes:", len(pairs), "| data variants: 2 | algorithms: 4")
+    print("\nWEEK 4 RESULTS (as-measured data)")
+    print(week4.to_string(index=False))
     print("\nCOMPARISON TABLE")
     print(comp.to_string(index=False))
     print("\nA* vs DIJKSTRA (nodes expanded)")
     print(effort.to_string(index=False))
     print("\nWalkways raised in the consistent variant:", len(changed_log["consistent"]))
-    print("Failure cases saved:", len(fails), "rows -> experiment/results/failure_cases.csv")
+    print("Failure cases saved:", len(fails), "rows")
+    print("All results saved in", os.path.relpath(OUT, ROOT))
+
+
+def save_chart(week4):
+    """Week 4 chart: shortest route found, extra metres and places explored."""
+    import matplotlib.pyplot as plt
+    d = week4.set_index("algorithm")
+    colors = ["#9aa9ad", "#9aa9ad", "#5f8f99", "#1f4e5c"]
+    charts = [("shortest_found_pct", f"Shortest route found (% of {d['routes'].iloc[0]} routes)", "{:.1f}%"),
+              ("mean_extra_m", "Average extra distance vs shortest (m)", "{:.1f} m"),
+              ("mean_nodes_expanded", "Average places explored (nodes expanded)", "{:.1f}")]
+    fig, axes = plt.subplots(1, 3, figsize=(16, 4.8))
+    for ax, (col, title, fmt) in zip(axes, charts):
+        bars = ax.bar(d.index, d[col], color=colors, width=0.6)
+        for bar, v in zip(bars, d[col]):
+            ax.text(bar.get_x() + bar.get_width() / 2, v, fmt.format(v), ha="center", va="bottom")
+        ax.set_title(title, loc="left")
+        ax.spines[["top", "right", "left"]].set_visible(False)
+        ax.set_yticks([])
+    plt.tight_layout()
+    plt.savefig(os.path.join(OUT, "Week4_Results_Chart.png"), dpi=150)
+    plt.show()
 
 
 if __name__ == "__main__":
