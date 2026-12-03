@@ -1,0 +1,28 @@
+test_id,case,input,method,expected,actual,result
+T01,Main entrance -> 305 Faculty of Contemporary Sciences and Technologies,"run_all(""J01"", ""N05"")",BFS,a valid route (not necessarily shortest),"225 m, 2.8 min, 4 walkways",Pass (valid route)
+T01,Main entrance -> 305 Faculty of Contemporary Sciences and Technologies,"run_all(""J01"", ""N05"")",DFS,a valid route (not necessarily shortest),"999 m, 12.5 min, 16 walkways (+774 m vs shortest)",Pass (valid route)
+T01,Main entrance -> 305 Faculty of Contemporary Sciences and Technologies,"run_all(""J01"", ""N05"")",Dijkstra,shortest route: 225 m,"225 m, 2.8 min, 4 walkways",Pass
+T01,Main entrance -> 305 Faculty of Contemporary Sciences and Technologies,"run_all(""J01"", ""N05"")",A*,shortest route: 225 m,"225 m, 2.8 min, 4 walkways",Pass
+T02,305 Faculty of Contemporary Sciences and Technologies -> LH4,"run_all(""N05"", ""N15"")",BFS,a valid route (not necessarily shortest),"488 m, 6.1 min, 7 walkways (+155 m vs shortest)",Pass (valid route)
+T02,305 Faculty of Contemporary Sciences and Technologies -> LH4,"run_all(""N05"", ""N15"")",DFS,a valid route (not necessarily shortest),"473 m, 5.9 min, 9 walkways (+140 m vs shortest)",Pass (valid route)
+T02,305 Faculty of Contemporary Sciences and Technologies -> LH4,"run_all(""N05"", ""N15"")",Dijkstra,shortest route: 333 m,"333 m, 4.2 min, 8 walkways",Pass
+T02,305 Faculty of Contemporary Sciences and Technologies -> LH4,"run_all(""N05"", ""N15"")",A*,shortest route: 333 m,"333 m, 4.2 min, 8 walkways",Pass
+T03,Roundabout -> Rectorate,"run_all(""J02"", ""N13"")",BFS,a valid route (not necessarily shortest),"430 m, 5.4 min, 5 walkways (+102 m vs shortest)",Pass (valid route)
+T03,Roundabout -> Rectorate,"run_all(""J02"", ""N13"")",DFS,a valid route (not necessarily shortest),"408 m, 5.1 min, 7 walkways (+80 m vs shortest)",Pass (valid route)
+T03,Roundabout -> Rectorate,"run_all(""J02"", ""N13"")",Dijkstra,shortest route: 328 m,"328 m, 4.1 min, 7 walkways",Pass
+T03,Roundabout -> Rectorate,"run_all(""J02"", ""N13"")",A*,shortest route: 328 m,"328 m, 4.1 min, 7 walkways",Pass
+T04,Main entrance -> 1001,"run_all(""J01"", ""N10"")",BFS,a valid route (not necessarily shortest),"571 m, 7.1 min, 9 walkways (+28 m vs shortest)",Pass (valid route)
+T04,Main entrance -> 1001,"run_all(""J01"", ""N10"")",DFS,a valid route (not necessarily shortest),"863 m, 10.8 min, 15 walkways (+320 m vs shortest)",Pass (valid route)
+T04,Main entrance -> 1001,"run_all(""J01"", ""N10"")",Dijkstra,shortest route: 543 m,"543 m, 6.8 min, 11 walkways",Pass
+T04,Main entrance -> 1001,"run_all(""J01"", ""N10"")",A*,shortest route: 543 m,"543 m, 6.8 min, 11 walkways",Pass
+T05,801 Student Services -> 302 Faculty of Administration and Political Sciences,"run_all(""N02"", ""N12"")",BFS,a valid route (not necessarily shortest),"60 m, 0.8 min, 1 walkway",Pass (valid route)
+T05,801 Student Services -> 302 Faculty of Administration and Political Sciences,"run_all(""N02"", ""N12"")",DFS,a valid route (not necessarily shortest),"848 m, 10.6 min, 14 walkways (+788 m vs shortest)",Pass (valid route)
+T05,801 Student Services -> 302 Faculty of Administration and Political Sciences,"run_all(""N02"", ""N12"")",Dijkstra,shortest route: 60 m,"60 m, 0.8 min, 1 walkway",Pass
+T05,801 Student Services -> 302 Faculty of Administration and Political Sciences,"run_all(""N02"", ""N12"")",A*,shortest route: 60 m,"60 m, 0.8 min, 1 walkway",Pass
+T06,Unknown ID,"run_all(""N99"", ""N05"")",check_input,Error: location not found.,Error: location not found.,Pass
+T07,Same start and destination,"run_all(""J01"", ""J01"")",check_input,You are already there (0 m).,You are already there (0 m).,Pass
+T08,Unreachable location,"test-only node X99; run_all(""J01"", ""X99"")",check_input,No route found.,No route found.,Pass
+T09,Data v1 loads without skipped edges,%run route_finder1.py,data checks,"No ""Skipped"" messages","No ""Skipped"" messages; 39 locations, 54 walkways",Pass
+T10,Every location reachable,nx.number_connected_components(G),data checks,1,1,Pass
+T11,Distance check,distance_m >= straight-line distance for every walkway,data checks,54 of 54 walkways consistent,45 of 54 consistent; 9 shorter than the straight line,Known issue
+T12,Graph drawn at real positions,%run visualization/draw_graph.py,visualization,"Graph with 39 locations, 54 walkways","Graph drawn; ""Connected groups: 1""",Pass
