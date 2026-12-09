@@ -1,0 +1,742 @@
+route_id,start,goal,start_name,goal_name,named_test,straight_line_m
+R001,N01,N02,Restaurant,801 Student Services,,38
+R002,N01,N03,Restaurant,815,,79
+R003,N01,N04,Restaurant,814,,93
+R004,N01,N05,Restaurant,305 Faculty of Contemporary Sciences and Technologies (FCST),,130
+R005,N01,N06,Restaurant,400 Student Parliament and Association,,115
+R006,N01,N07,Restaurant,702,,168
+R007,N01,N08,Restaurant,816,,204
+R008,N01,N09,Restaurant,817,,253
+R009,N01,N10,Restaurant,1001,,250
+R010,N01,N11,Restaurant,303 Faculty of Law,,50
+R011,N01,N12,Restaurant,302 Faculty of Administration and Political Sciences,,50
+R012,N01,N13,Restaurant,Rectorate,,182
+R013,N01,N14,Restaurant,LH3,,152
+R014,N01,N15,Restaurant,LH4,,166
+R015,N01,N16,Restaurant,701,,55
+R016,N01,N17,Restaurant,805,,47
+R017,N01,N18,Restaurant,806,,37
+R018,N01,N19,Restaurant,LH1,,60
+R019,N01,N20,Restaurant,813,,153
+R020,N01,N23,Restaurant,304,,86
+R021,N01,N24,Restaurant,807,,78
+R022,N01,N25,Restaurant,808,,106
+R023,N01,N26,Restaurant,809,,153
+R024,N01,N27,Restaurant,810,,184
+R025,N01,N28,Restaurant,811,,226
+R026,N01,N29,Restaurant,812,,255
+R027,N01,N30,Restaurant,818,,285
+R028,N01,N31,Restaurant,LH2,,185
+R029,N01,N32,Restaurant,1002,,206
+R030,N01,N33,Restaurant,Tech Park,,66
+R031,N01,N34,Restaurant,301,,90
+R032,N01,N35,Restaurant,804,,123
+R033,N01,N36,Restaurant,803,,99
+R034,N01,J01,Restaurant,Main entrance,,132
+R035,N01,J02,Restaurant,Roundabout,,105
+R036,N01,P01,Restaurant,Parking 1,,110
+R037,N01,P02,Restaurant,Parking 2,,135
+R038,N01,P03,Restaurant,Parking 3,,116
+R039,N02,N03,801 Student Services,815,,117
+R040,N02,N04,801 Student Services,814,,130
+R041,N02,N05,801 Student Services,305 Faculty of Contemporary Sciences and Technologies (FCST),,163
+R042,N02,N06,801 Student Services,400 Student Parliament and Association,,145
+R043,N02,N07,801 Student Services,702,,194
+R044,N02,N08,801 Student Services,816,,224
+R045,N02,N09,801 Student Services,817,,269
+R046,N02,N10,801 Student Services,1001,,254
+R047,N02,N11,801 Student Services,303 Faculty of Law,,72
+R048,N02,N12,801 Student Services,302 Faculty of Administration and Political Sciences,T05,39
+R049,N02,N13,801 Student Services,Rectorate,,147
+R050,N02,N14,801 Student Services,LH3,,114
+R051,N02,N15,801 Student Services,LH4,,128
+R052,N02,N16,801 Student Services,701,,86
+R053,N02,N17,801 Student Services,805,,83
+R054,N02,N18,801 Student Services,806,,74
+R055,N02,N19,801 Student Services,LH1,,97
+R056,N02,N20,801 Student Services,813,,184
+R057,N02,N23,801 Student Services,304,,118
+R058,N02,N24,801 Student Services,807,,99
+R059,N02,N25,801 Student Services,808,,124
+R060,N02,N26,801 Student Services,809,,170
+R061,N02,N27,801 Student Services,810,,199
+R062,N02,N28,801 Student Services,811,,241
+R063,N02,N29,801 Student Services,812,,268
+R064,N02,N30,801 Student Services,818,,293
+R065,N02,N31,801 Student Services,LH2,,192
+R066,N02,N32,801 Student Services,1002,,207
+R067,N02,N33,801 Student Services,Tech Park,,62
+R068,N02,N34,801 Student Services,301,,55
+R069,N02,N35,801 Student Services,804,,150
+R070,N02,N36,801 Student Services,803,,125
+R071,N02,J01,801 Student Services,Main entrance,,148
+R072,N02,J02,801 Student Services,Roundabout,,140
+R073,N02,P01,801 Student Services,Parking 1,,123
+R074,N02,P02,801 Student Services,Parking 2,,121
+R075,N02,P03,801 Student Services,Parking 3,,83
+R076,N03,N04,815,814,,31
+R077,N03,N05,815,305 Faculty of Contemporary Sciences and Technologies (FCST),,81
+R078,N03,N06,815,400 Student Parliament and Association,,85
+R079,N03,N07,815,702,,142
+R080,N03,N08,815,816,,190
+R081,N03,N09,815,817,,245
+R082,N03,N10,815,1001,,267
+R083,N03,N11,815,303 Faculty of Law,,84
+R084,N03,N12,815,302 Faculty of Administration and Political Sciences,,120
+R085,N03,N13,815,Rectorate,,255
+R086,N03,N14,815,LH3,,231
+R087,N03,N15,815,LH4,,244
+R088,N03,N16,815,701,,53
+R089,N03,N17,815,805,,37
+R090,N03,N18,815,806,,43
+R091,N03,N19,815,LH1,,32
+R092,N03,N20,815,813,,109
+R093,N03,N23,815,304,,64
+R094,N03,N24,815,807,,92
+R095,N03,N25,815,808,,114
+R096,N03,N26,815,809,,154
+R097,N03,N27,815,810,,184
+R098,N03,N28,815,811,,223
+R099,N03,N29,815,812,,251
+R100,N03,N30,815,818,,291
+R101,N03,N31,815,LH2,,202
+R102,N03,N32,815,1002,,232
+R103,N03,N33,815,Tech Park,,124
+R104,N03,N34,815,301,,168
+R105,N03,N35,815,804,,103
+R106,N03,N36,815,803,,89
+R107,N03,J01,815,Main entrance,,123
+R108,N03,J02,815,Roundabout,,60
+R109,N03,P01,815,Parking 1,,117
+R110,N03,P02,815,Parking 2,,182
+R111,N03,P03,815,Parking 3,,193
+R112,N04,N05,814,305 Faculty of Contemporary Sciences and Technologies (FCST),,50
+R113,N04,N06,814,400 Student Parliament and Association,,56
+R114,N04,N07,814,702,,112
+R115,N04,N08,814,816,,161
+R116,N04,N09,814,817,,216
+R117,N04,N10,814,1001,,244
+R118,N04,N11,814,303 Faculty of Law,,80
+R119,N04,N12,814,302 Faculty of Administration and Political Sciences,,124
+R120,N04,N13,814,Rectorate,,274
+R121,N04,N14,814,LH3,,243
+R122,N04,N15,814,LH4,,256
+R123,N04,N16,814,701,,81
+R124,N04,N17,814,805,,62
+R125,N04,N18,814,806,,62
+R126,N04,N19,814,LH1,,33
+R127,N04,N20,814,813,,78
+R128,N04,N23,814,304,,42
+R129,N04,N24,814,807,,78
+R130,N04,N25,814,808,,94
+R131,N04,N26,814,809,,129
+R132,N04,N27,814,810,,158
+R133,N04,N28,814,811,,196
+R134,N04,N29,814,812,,223
+R135,N04,N30,814,818,,264
+R136,N04,N31,814,LH2,,180
+R137,N04,N32,814,1002,,212
+R138,N04,N33,814,Tech Park,,122
+R139,N04,N34,814,301,,177
+R140,N04,N35,814,804,,76
+R141,N04,N36,814,803,,67
+R142,N04,J01,814,Main entrance,,154
+R143,N04,J02,814,Roundabout,,30
+R144,N04,P01,814,Parking 1,,147
+R145,N04,P02,814,Parking 2,,209
+R146,N04,P03,814,Parking 3,,199
+R147,N05,N06,305 Faculty of Contemporary Sciences and Technologies (FCST),400 Student Parliament and Association,,28
+R148,N05,N07,305 Faculty of Contemporary Sciences and Technologies (FCST),702,,66
+R149,N05,N08,305 Faculty of Contemporary Sciences and Technologies (FCST),816,,116
+R150,N05,N09,305 Faculty of Contemporary Sciences and Technologies (FCST),817,,172
+R151,N05,N10,305 Faculty of Contemporary Sciences and Technologies (FCST),1001,,211
+R152,N05,N11,305 Faculty of Contemporary Sciences and Technologies (FCST),303 Faculty of Law,,97
+R153,N05,N12,305 Faculty of Contemporary Sciences and Technologies (FCST),302 Faculty of Administration and Political Sciences,,146
+R154,N05,N13,305 Faculty of Contemporary Sciences and Technologies (FCST),Rectorate,,310
+R155,N05,N14,305 Faculty of Contemporary Sciences and Technologies (FCST),LH3,,272
+R156,N05,N15,305 Faculty of Contemporary Sciences and Technologies (FCST),LH4,T02,283
+R157,N05,N16,305 Faculty of Contemporary Sciences and Technologies (FCST),701,,130
+R158,N05,N17,305 Faculty of Contemporary Sciences and Technologies (FCST),805,,110
+R159,N05,N18,305 Faculty of Contemporary Sciences and Technologies (FCST),806,,107
+R160,N05,N19,305 Faculty of Contemporary Sciences and Technologies (FCST),LH1,,74
+R161,N05,N20,305 Faculty of Contemporary Sciences and Technologies (FCST),813,,28
+R162,N05,N23,305 Faculty of Contemporary Sciences and Technologies (FCST),304,,47
+R163,N05,N24,305 Faculty of Contemporary Sciences and Technologies (FCST),807,,80
+R164,N05,N25,305 Faculty of Contemporary Sciences and Technologies (FCST),808,,80
+R165,N05,N26,305 Faculty of Contemporary Sciences and Technologies (FCST),809,,97
+R166,N05,N27,305 Faculty of Contemporary Sciences and Technologies (FCST),810,,121
+R167,N05,N28,305 Faculty of Contemporary Sciences and Technologies (FCST),811,,155
+R168,N05,N29,305 Faculty of Contemporary Sciences and Technologies (FCST),812,,180
+R169,N05,N30,305 Faculty of Contemporary Sciences and Technologies (FCST),818,,225
+R170,N05,N31,305 Faculty of Contemporary Sciences and Technologies (FCST),LH2,,152
+R171,N05,N32,305 Faculty of Contemporary Sciences and Technologies (FCST),1002,,187
+R172,N05,N33,305 Faculty of Contemporary Sciences and Technologies (FCST),Tech Park,,136
+R173,N05,N34,305 Faculty of Contemporary Sciences and Technologies (FCST),301,,201
+R174,N05,N35,305 Faculty of Contemporary Sciences and Technologies (FCST),804,,44
+R175,N05,N36,305 Faculty of Contemporary Sciences and Technologies (FCST),803,,54
+R176,J01,N05,Main entrance,305 Faculty of Contemporary Sciences and Technologies (FCST),T01,204
+R177,N05,J02,305 Faculty of Contemporary Sciences and Technologies (FCST),Roundabout,,25
+R178,N05,P01,305 Faculty of Contemporary Sciences and Technologies (FCST),Parking 1,,197
+R179,N05,P02,305 Faculty of Contemporary Sciences and Technologies (FCST),Parking 2,,256
+R180,N05,P03,305 Faculty of Contemporary Sciences and Technologies (FCST),Parking 3,,218
+R181,N06,N07,400 Student Parliament and Association,702,,58
+R182,N06,N08,400 Student Parliament and Association,816,,105
+R183,N06,N09,400 Student Parliament and Association,817,,160
+R184,N06,N10,400 Student Parliament and Association,1001,,190
+R185,N06,N11,400 Student Parliament and Association,303 Faculty of Law,,76
+R186,N06,N12,400 Student Parliament and Association,302 Faculty of Administration and Political Sciences,,124
+R187,N06,N13,400 Student Parliament and Association,Rectorate,,291
+R188,N06,N14,400 Student Parliament and Association,LH3,,250
+R189,N06,N15,400 Student Parliament and Association,LH4,,261
+R190,N06,N16,400 Student Parliament and Association,701,,127
+R191,N06,N17,400 Student Parliament and Association,805,,105
+R192,N06,N18,400 Student Parliament and Association,806,,99
+R193,N06,N19,400 Student Parliament and Association,LH1,,67
+R194,N06,N20,400 Student Parliament and Association,813,,39
+R195,N06,N23,400 Student Parliament and Association,304,,29
+R196,N06,N24,400 Student Parliament and Association,807,,54
+R197,N06,N25,400 Student Parliament and Association,808,,53
+R198,N06,N26,400 Student Parliament and Association,809,,75
+R199,N06,N27,400 Student Parliament and Association,810,,102
+R200,N06,N28,400 Student Parliament and Association,811,,140
+R201,N06,N29,400 Student Parliament and Association,812,,166
+R202,N06,N30,400 Student Parliament and Association,818,,208
+R203,N06,N31,400 Student Parliament and Association,LH2,,129
+R204,N06,N32,400 Student Parliament and Association,1002,,162
+R205,N06,N33,400 Student Parliament and Association,Tech Park,,111
+R206,N06,N34,400 Student Parliament and Association,301,,178
+R207,N06,N35,400 Student Parliament and Association,804,,20
+R208,N06,N36,400 Student Parliament and Association,803,,27
+R209,N06,J01,400 Student Parliament and Association,Main entrance,,207
+R210,N06,J02,400 Student Parliament and Association,Roundabout,,27
+R211,N06,P01,400 Student Parliament and Association,Parking 1,,196
+R212,N06,P02,400 Student Parliament and Association,Parking 2,,247
+R213,N06,P03,400 Student Parliament and Association,Parking 3,,194
+R214,N07,N08,702,816,,51
+R215,N07,N09,702,817,,106
+R216,N07,N10,702,1001,,153
+R217,N07,N11,702,303 Faculty of Law,,122
+R218,N07,N12,702,302 Faculty of Administration and Political Sciences,,166
+R219,N07,N13,702,Rectorate,,336
+R220,N07,N14,702,LH3,,289
+R221,N07,N15,702,LH4,,297
+R222,N07,N16,702,701,,185
+R223,N07,N17,702,805,,163
+R224,N07,N18,702,806,,156
+R225,N07,N19,702,LH1,,125
+R226,N07,N20,702,813,,43
+R227,N07,N23,702,304,,86
+R228,N07,N24,702,807,,95
+R229,N07,N25,702,808,,74
+R230,N07,N26,702,809,,53
+R231,N07,N27,702,810,,63
+R232,N07,N28,702,811,,91
+R233,N07,N29,702,812,,115
+R234,N07,N30,702,818,,161
+R235,N07,N31,702,LH2,,103
+R236,N07,N32,702,1002,,139
+R237,N07,N33,702,Tech Park,,147
+R238,N07,N34,702,301,,217
+R239,N07,N35,702,804,,45
+R240,N07,N36,702,803,,69
+R241,N07,J01,702,Main entrance,,264
+R242,N07,J02,702,Roundabout,,82
+R243,N07,P01,702,Parking 1,,255
+R244,N07,P02,702,Parking 2,,302
+R245,N07,P03,702,Parking 3,,227
+R246,N08,N09,816,817,,56
+R247,N08,N10,816,1001,,110
+R248,N08,N11,816,303 Faculty of Law,,155
+R249,N08,N12,816,302 Faculty of Administration and Political Sciences,,191
+R250,N08,N13,816,Rectorate,,359
+R251,N08,N14,816,LH3,,306
+R252,N08,N15,816,LH4,,312
+R253,N08,N16,816,701,,229
+R254,N08,N17,816,805,,207
+R255,N08,N18,816,806,,199
+R256,N08,N19,816,LH1,,169
+R257,N08,N20,816,813,,93
+R258,N08,N23,816,304,,129
+R259,N08,N24,816,807,,127
+R260,N08,N25,816,808,,100
+R261,N08,N26,816,809,,56
+R262,N08,N27,816,810,,36
+R263,N08,N28,816,811,,42
+R264,N08,N29,816,812,,64
+R265,N08,N30,816,818,,111
+R266,N08,N31,816,LH2,,78
+R267,N08,N32,816,1002,,109
+R268,N08,N33,816,Tech Park,,169
+R269,N08,N34,816,301,,236
+R270,N08,N35,816,804,,88
+R271,N08,N36,816,803,,108
+R272,N08,J01,816,Main entrance,,311
+R273,N08,J02,816,Roundabout,,131
+R274,N08,P01,816,Parking 1,,299
+R275,N08,P02,816,Parking 2,,339
+R276,N08,P03,816,Parking 3,,241
+R277,N09,N10,817,1001,,82
+R278,N09,N11,817,303 Faculty of Law,,203
+R279,N09,N12,817,302 Faculty of Administration and Political Sciences,,233
+R280,N09,N13,817,Rectorate,,395
+R281,N09,N14,817,LH3,,339
+R282,N09,N15,817,LH4,,343
+R283,N09,N16,817,701,,282
+R284,N09,N17,817,805,,260
+R285,N09,N18,817,806,,251
+R286,N09,N19,817,LH1,,223
+R287,N09,N20,817,813,,148
+R288,N09,N23,817,304,,183
+R289,N09,N24,817,807,,176
+R290,N09,N25,817,808,,147
+R291,N09,N26,817,809,,100
+R292,N09,N27,817,810,,69
+R293,N09,N28,817,811,,29
+R294,N09,N29,817,812,,14
+R295,N09,N30,817,818,,62
+R296,N09,N31,817,LH2,,90
+R297,N09,N32,817,1002,,107
+R298,N09,N33,817,Tech Park,,209
+R299,N09,N34,817,301,,273
+R300,N09,N35,817,804,,142
+R301,N09,N36,817,803,,160
+R302,N09,J01,817,Main entrance,,365
+R303,N09,J02,817,Roundabout,,186
+R304,N09,P01,817,Parking 1,,352
+R305,N09,P02,817,Parking 2,,387
+R306,N09,P03,817,Parking 3,,272
+R307,N10,N11,1001,303 Faculty of Law,,203
+R308,N10,N12,1001,302 Faculty of Administration and Political Sciences,,216
+R309,N10,N13,1001,Rectorate,,359
+R310,N10,N14,1001,LH3,,298
+R311,N10,N15,1001,LH4,,299
+R312,N10,N16,1001,701,,292
+R313,N10,N17,1001,805,,272
+R314,N10,N18,1001,806,,261
+R315,N10,N19,1001,LH1,,240
+R316,N10,N20,1001,813,,194
+R317,N10,N23,1001,304,,203
+R318,N10,N24,1001,807,,181
+R319,N10,N25,1001,808,,154
+R320,N10,N26,1001,809,,115
+R321,N10,N27,1001,810,,90
+R322,N10,N28,1001,811,,70
+R323,N10,N29,1001,812,,69
+R324,N10,N30,1001,818,,48
+R325,N10,N31,1001,LH2,,66
+R326,N10,N32,1001,1002,,49
+R327,N10,N33,1001,Tech Park,,192
+R328,N10,N34,1001,301,,242
+R329,N10,N35,1001,804,,170
+R330,N10,N36,1001,803,,178
+R331,J01,N10,Main entrance,1001,T04,377
+R332,N10,J02,1001,Roundabout,,217
+R333,N10,P01,1001,Parking 1,,359
+R334,N10,P02,1001,Parking 2,,375
+R335,N10,P03,1001,Parking 3,,233
+R336,N11,N12,303 Faculty of Law,302 Faculty of Administration and Political Sciences,,49
+R337,N11,N13,303 Faculty of Law,Rectorate,,216
+R338,N11,N14,303 Faculty of Law,LH3,,175
+R339,N11,N15,303 Faculty of Law,LH4,,186
+R340,N11,N16,303 Faculty of Law,701,,91
+R341,N11,N17,303 Faculty of Law,805,,72
+R342,N11,N18,303 Faculty of Law,806,,60
+R343,N11,N19,303 Faculty of Law,LH1,,53
+R344,N11,N20,303 Faculty of Law,813,,115
+R345,N11,N23,303 Faculty of Law,304,,51
+R346,N11,N24,303 Faculty of Law,807,,28
+R347,N11,N25,303 Faculty of Law,808,,56
+R348,N11,N26,303 Faculty of Law,809,,103
+R349,N11,N27,303 Faculty of Law,810,,134
+R350,N11,N28,303 Faculty of Law,811,,176
+R351,N11,N29,303 Faculty of Law,812,,204
+R352,N11,N30,303 Faculty of Law,818,,235
+R353,N11,N31,303 Faculty of Law,LH2,,137
+R354,N11,N32,303 Faculty of Law,1002,,161
+R355,N11,N33,303 Faculty of Law,Tech Park,,42
+R356,N11,N34,303 Faculty of Law,301,,103
+R357,N11,N35,303 Faculty of Law,804,,78
+R358,N11,N36,303 Faculty of Law,803,,54
+R359,N11,J01,303 Faculty of Law,Main entrance,,175
+R360,N11,J02,303 Faculty of Law,Roundabout,,77
+R361,N11,P01,303 Faculty of Law,Parking 1,,156
+R362,N11,P02,303 Faculty of Law,Parking 2,,185
+R363,N11,P03,303 Faculty of Law,Parking 3,,122
+R364,N12,N13,302 Faculty of Administration and Political Sciences,Rectorate,,171
+R365,N12,N14,302 Faculty of Administration and Political Sciences,LH3,,126
+R366,N12,N15,302 Faculty of Administration and Political Sciences,LH4,,137
+R367,N12,N16,302 Faculty of Administration and Political Sciences,701,,105
+R368,N12,N17,302 Faculty of Administration and Political Sciences,805,,95
+R369,N12,N18,302 Faculty of Administration and Political Sciences,806,,83
+R370,N12,N19,302 Faculty of Administration and Political Sciences,LH1,,93
+R371,N12,N20,302 Faculty of Administration and Political Sciences,813,,163
+R372,N12,N23,302 Faculty of Administration and Political Sciences,304,,100
+R373,N12,N24,302 Faculty of Administration and Political Sciences,807,,72
+R374,N12,N25,302 Faculty of Administration and Political Sciences,808,,93
+R375,N12,N26,302 Faculty of Administration and Political Sciences,809,,135
+R376,N12,N27,302 Faculty of Administration and Political Sciences,810,,164
+R377,N12,N28,302 Faculty of Administration and Political Sciences,811,,204
+R378,N12,N29,302 Faculty of Administration and Political Sciences,812,,232
+R379,N12,N30,302 Faculty of Administration and Political Sciences,818,,255
+R380,N12,N31,302 Faculty of Administration and Political Sciences,LH2,,154
+R381,N12,N32,302 Faculty of Administration and Political Sciences,1002,,168
+R382,N12,N33,302 Faculty of Administration and Political Sciences,Tech Park,,24
+R383,N12,N34,302 Faculty of Administration and Political Sciences,301,,54
+R384,N12,N35,302 Faculty of Administration and Political Sciences,804,,124
+R385,N12,N36,302 Faculty of Administration and Political Sciences,803,,100
+R386,N12,J01,302 Faculty of Administration and Political Sciences,Main entrance,,179
+R387,N12,J02,302 Faculty of Administration and Political Sciences,Roundabout,,125
+R388,N12,P01,302 Faculty of Administration and Political Sciences,Parking 1,,156
+R389,N12,P02,302 Faculty of Administration and Political Sciences,Parking 2,,160
+R390,N12,P03,302 Faculty of Administration and Political Sciences,Parking 3,,74
+R391,N13,N14,Rectorate,LH3,,63
+R392,N13,N15,Rectorate,LH4,,68
+R393,N13,N16,Rectorate,701,,210
+R394,N13,N17,Rectorate,805,,218
+R395,N13,N18,Rectorate,806,,213
+R396,N13,N19,Rectorate,LH1,,241
+R397,N13,N20,Rectorate,813,,330
+R398,N13,N23,Rectorate,304,,264
+R399,N13,N24,Rectorate,807,,242
+R400,N13,N25,Rectorate,808,,263
+R401,N13,N26,Rectorate,809,,303
+R402,N13,N27,Rectorate,810,,329
+R403,N13,N28,Rectorate,811,,366
+R404,N13,N29,Rectorate,812,,392
+R405,N13,N30,Rectorate,818,,405
+R406,N13,N31,Rectorate,LH2,,309
+R407,N13,N32,Rectorate,1002,,310
+R408,N13,N33,Rectorate,Tech Park,,191
+R409,N13,N34,Rectorate,301,,123
+R410,N13,N35,Rectorate,804,,294
+R411,N13,N36,Rectorate,803,,269
+R412,N13,J01,Rectorate,Main entrance,,222
+R413,J02,N13,Roundabout,Rectorate,T03,286
+R414,N13,P01,Rectorate,Parking 1,,196
+R415,N13,P02,Rectorate,Parking 2,,119
+R416,N13,P03,Rectorate,Parking 3,,126
+R417,N14,N15,LH3,LH4,,16
+R418,N14,N16,LH3,701,,193
+R419,N14,N17,LH3,805,,196
+R420,N14,N18,LH3,806,,188
+R421,N14,N19,LH3,LH1,,210
+R422,N14,N20,LH3,813,,289
+R423,N14,N23,LH3,304,,225
+R424,N14,N24,LH3,807,,197
+R425,N14,N25,LH3,808,,214
+R426,N14,N26,LH3,809,,250
+R427,N14,N27,LH3,810,,274
+R428,N14,N28,LH3,811,,310
+R429,N14,N29,LH3,812,,334
+R430,N14,N30,LH3,818,,344
+R431,N14,N31,LH3,LH2,,250
+R432,N14,N32,LH3,1002,,249
+R433,N14,N33,LH3,Tech Park,,142
+R434,N14,N34,LH3,301,,72
+R435,N14,N35,LH3,804,,249
+R436,N14,N36,LH3,803,,226
+R437,N14,J01,LH3,Main entrance,,229
+R438,N14,J02,LH3,Roundabout,,250
+R439,N14,P01,LH3,Parking 1,,202
+R440,N14,P02,LH3,Parking 2,,144
+R441,N14,P03,LH3,Parking 3,,66
+R442,N15,N16,LH4,701,,208
+R443,N15,N17,LH4,805,,210
+R444,N15,N18,LH4,806,,202
+R445,N15,N19,LH4,LH1,,223
+R446,N15,N20,LH4,813,,299
+R447,N15,N23,LH4,304,,236
+R448,N15,N24,LH4,807,,207
+R449,N15,N25,LH4,808,,223
+R450,N15,N26,LH4,809,,257
+R451,N15,N27,LH4,810,,280
+R452,N15,N28,LH4,811,,314
+R453,N15,N29,LH4,812,,338
+R454,N15,N30,LH4,818,,346
+R455,N15,N31,LH4,LH2,,254
+R456,N15,N32,LH4,1002,,251
+R457,N15,N33,LH4,Tech Park,,151
+R458,N15,N34,LH4,301,,82
+R459,N15,N35,LH4,804,,259
+R460,N15,N36,LH4,803,,236
+R461,N15,J01,LH4,Main entrance,,245
+R462,N15,J02,LH4,Roundabout,,261
+R463,N15,P01,LH4,Parking 1,,218
+R464,N15,P02,LH4,Parking 2,,159
+R465,N15,P03,LH4,Parking 3,,72
+R466,N16,N17,701,805,,22
+R467,N16,N18,701,806,,32
+R468,N16,N19,701,LH1,,60
+R469,N16,N20,701,813,,157
+R470,N16,N23,701,304,,100
+R471,N16,N24,701,807,,111
+R472,N16,N25,701,808,,139
+R473,N16,N26,701,809,,185
+R474,N16,N27,701,810,,216
+R475,N16,N28,701,811,,258
+R476,N16,N29,701,812,,286
+R477,N16,N30,701,818,,321
+R478,N16,N31,701,LH2,,226
+R479,N16,N32,701,1002,,251
+R480,N16,N33,701,Tech Park,,119
+R481,N16,N34,701,301,,141
+R482,N16,N35,701,804,,141
+R483,N16,N36,701,803,,122
+R484,N16,J01,701,Main entrance,,85
+R485,N16,J02,701,Roundabout,,106
+R486,N16,P01,701,Parking 1,,70
+R487,N16,P02,701,Parking 2,,130
+R488,N16,P03,701,Parking 3,,168
+R489,N17,N18,805,806,,13
+R490,N17,N19,805,LH1,,38
+R491,N17,N20,805,813,,136
+R492,N17,N23,805,304,,78
+R493,N17,N24,805,807,,91
+R494,N17,N25,805,808,,118
+R495,N17,N26,805,809,,163
+R496,N17,N27,805,810,,195
+R497,N17,N28,805,811,,236
+R498,N17,N29,805,812,,264
+R499,N17,N30,805,818,,300
+R500,N17,N31,805,LH2,,206
+R501,N17,N32,805,1002,,232
+R502,N17,N33,805,Tech Park,,105
+R503,N17,N34,805,301,,137
+R504,N17,N35,805,804,,120
+R505,N17,N36,805,803,,100
+R506,N17,J01,805,Main entrance,,106
+R507,N17,J02,805,Roundabout,,85
+R508,N17,P01,805,Parking 1,,92
+R509,N17,P02,805,Parking 2,,147
+R510,N17,P03,805,Parking 3,,163
+R511,N18,N19,806,LH1,,33
+R512,N18,N20,806,813,,133
+R513,N18,N23,806,304,,71
+R514,N18,N24,806,807,,80
+R515,N18,N25,806,808,,108
+R516,N18,N26,806,809,,154
+R517,N18,N27,806,810,,185
+R518,N18,N28,806,811,,227
+R519,N18,N29,806,812,,255
+R520,N18,N30,806,818,,290
+R521,N18,N31,806,LH2,,195
+R522,N18,N32,806,1002,,220
+R523,N18,N33,806,Tech Park,,92
+R524,N18,N34,806,301,,127
+R525,N18,N35,806,804,,112
+R526,N18,N36,806,803,,91
+R527,N18,J01,806,Main entrance,,116
+R528,N18,J02,806,Roundabout,,82
+R529,N18,P01,806,Parking 1,,101
+R530,N18,P02,806,Parking 2,,149
+R531,N18,P03,806,Parking 3,,152
+R532,N19,N20,LH1,813,,99
+R533,N19,N23,LH1,304,,40
+R534,N19,N24,LH1,807,,61
+R535,N19,N25,LH1,808,,85
+R536,N19,N26,LH1,809,,128
+R537,N19,N27,LH1,810,,159
+R538,N19,N28,LH1,811,,200
+R539,N19,N29,LH1,812,,228
+R540,N19,N30,LH1,818,,265
+R541,N19,N31,LH1,LH2,,174
+R542,N19,N32,LH1,1002,,202
+R543,N19,N33,LH1,Tech Park,,94
+R544,N19,N34,LH1,301,,144
+R545,N19,N35,LH1,804,,82
+R546,N19,N36,LH1,803,,63
+R547,N19,J01,LH1,Main entrance,,142
+R548,N19,J02,LH1,Roundabout,,49
+R549,N19,P01,LH1,Parking 1,,130
+R550,N19,P02,LH1,Parking 2,,183
+R551,N19,P03,LH1,Parking 3,,167
+R552,N20,N23,813,304,,67
+R553,N20,N24,813,807,,92
+R554,N20,N25,813,808,,84
+R555,N20,N26,813,809,,86
+R556,N20,N27,813,810,,104
+R557,N20,N28,813,811,,133
+R558,N20,N29,813,812,,157
+R559,N20,N30,813,818,,203
+R560,N20,N31,813,LH2,,140
+R561,N20,N32,813,1002,,176
+R562,N20,N33,813,Tech Park,,149
+R563,N20,N34,813,301,,217
+R564,N20,N35,813,804,,43
+R565,N20,N36,813,803,,64
+R566,N20,J01,813,Main entrance,,232
+R567,N20,J02,813,Roundabout,,51
+R568,N20,P01,813,Parking 1,,225
+R569,N20,P02,813,Parking 2,,282
+R570,N20,P03,813,Parking 3,,232
+R571,N23,N24,304,807,,38
+R572,N23,N25,304,808,,52
+R573,N23,N26,304,809,,90
+R574,N23,N27,304,810,,120
+R575,N23,N28,304,811,,160
+R576,N23,N29,304,812,,188
+R577,N23,N30,304,818,,227
+R578,N23,N31,304,LH2,,139
+R579,N23,N32,304,1002,,170
+R580,N23,N33,304,Tech Park,,91
+R581,N23,N34,304,301,,154
+R582,N23,N35,304,804,,42
+R583,N23,N36,304,803,,25
+R584,N23,J01,304,Main entrance,,182
+R585,N23,J02,304,Roundabout,,27
+R586,N23,P01,304,Parking 1,,170
+R587,N23,P02,304,Parking 2,,218
+R588,N23,P03,304,Parking 3,,172
+R589,N24,N25,807,808,,29
+R590,N24,N26,807,809,,76
+R591,N24,N27,807,810,,107
+R592,N24,N28,807,811,,150
+R593,N24,N29,807,812,,178
+R594,N24,N30,807,818,,211
+R595,N24,N31,807,LH2,,115
+R596,N24,N32,807,1002,,142
+R597,N24,N33,807,Tech Park,,57
+R598,N24,N34,807,301,,125
+R599,N24,N35,807,804,,53
+R600,N24,N36,807,803,,29
+R601,N24,J01,807,Main entrance,,196
+R602,N24,J02,807,Roundabout,,64
+R603,N24,P01,807,Parking 1,,180
+R604,N24,P02,807,Parking 2,,212
+R605,N24,P03,807,Parking 3,,140
+R606,N25,N26,808,809,,47
+R607,N25,N27,808,810,,79
+R608,N25,N28,808,811,,121
+R609,N25,N29,808,812,,149
+R610,N25,N30,808,818,,182
+R611,N25,N31,808,LH2,,89
+R612,N25,N32,808,1002,,118
+R613,N25,N33,808,Tech Park,,73
+R614,N25,N34,808,301,,142
+R615,N25,N35,808,804,,41
+R616,N25,N36,808,803,,29
+R617,N25,J01,808,Main entrance,,224
+R618,N25,J02,808,Roundabout,,73
+R619,N25,P01,808,Parking 1,,208
+R620,N25,P02,808,Parking 2,,240
+R621,N25,P03,808,Parking 3,,153
+R622,N26,N27,809,810,,32
+R623,N26,N28,809,811,,74
+R624,N26,N29,809,812,,102
+R625,N26,N30,809,818,,137
+R626,N26,N31,809,LH2,,55
+R627,N26,N32,809,1002,,90
+R628,N26,N33,809,Tech Park,,113
+R629,N26,N34,809,301,,180
+R630,N26,N35,809,804,,55
+R631,N26,N36,809,803,,65
+R632,N26,J01,809,Main entrance,,269
+R633,N26,J02,809,Roundabout,,102
+R634,N26,P01,809,Parking 1,,254
+R635,N26,P02,809,Parking 2,,287
+R636,N26,P03,809,Parking 3,,186
+R637,N27,N28,810,811,,42
+R638,N27,N29,810,812,,70
+R639,N27,N30,810,818,,107
+R640,N27,N31,810,LH2,,44
+R641,N27,N32,810,1002,,77
+R642,N27,N33,810,Tech Park,,141
+R643,N27,N34,810,301,,206
+R644,N27,N35,810,804,,82
+R645,N27,N36,810,803,,96
+R646,N27,J01,810,Main entrance,,301
+R647,N27,J02,810,Roundabout,,129
+R648,N27,P01,810,Parking 1,,286
+R649,N27,P02,810,Parking 2,,318
+R650,N27,P03,810,Parking 3,,208
+R651,N28,N29,811,812,,28
+R652,N28,N30,811,818,,70
+R653,N28,N31,811,LH2,,62
+R654,N28,N32,811,1002,,83
+R655,N28,N33,811,Tech Park,,181
+R656,N28,N34,811,301,,244
+R657,N28,N35,811,804,,121
+R658,N28,N36,811,803,,137
+R659,N28,J01,811,Main entrance,,342
+R660,N28,J02,811,Roundabout,,167
+R661,N28,P01,811,Parking 1,,328
+R662,N28,P02,811,Parking 2,,360
+R663,N28,P03,811,Parking 3,,243
+R664,N29,N30,812,818,,50
+R665,N29,N31,812,LH2,,84
+R666,N29,N32,812,1002,,97
+R667,N29,N33,812,Tech Park,,208
+R668,N29,N34,812,301,,270
+R669,N29,N35,812,804,,148
+R670,N29,N36,812,803,,165
+R671,N29,J01,812,Main entrance,,370
+R672,N29,J02,812,Roundabout,,193
+R673,N29,P01,812,Parking 1,,356
+R674,N29,P02,812,Parking 2,,388
+R675,N29,P03,812,Parking 3,,268
+R676,N30,N31,818,LH2,,101
+R677,N30,N32,818,1002,,95
+R678,N30,N33,818,Tech Park,,231
+R679,N30,N34,818,301,,285
+R680,N30,N35,818,804,,189
+R681,N30,N36,818,803,,202
+R682,N30,J01,818,Main entrance,,406
+R683,N30,J02,818,Roundabout,,235
+R684,N30,P01,818,Parking 1,,390
+R685,N30,P02,818,Parking 2,,414
+R686,N30,P03,818,Parking 3,,279
+R687,N31,N32,LH2,1002,,36
+R688,N31,N33,LH2,Tech Park,,130
+R689,N31,N34,LH2,301,,187
+R690,N31,N35,LH2,804,,109
+R691,N31,N36,LH2,803,,114
+R692,N31,J01,LH2,Main entrance,,311
+R693,N31,J02,LH2,Roundabout,,155
+R694,N31,P01,LH2,Parking 1,,293
+R695,N31,P02,LH2,Parking 2,,313
+R696,N31,P03,LH2,Parking 3,,184
+R697,N32,N33,1002,Tech Park,,145
+R698,N32,N34,1002,301,,192
+R699,N32,N35,1002,804,,143
+R700,N32,N36,1002,803,,145
+R701,N32,J01,1002,Main entrance,,335
+R702,N32,J02,1002,Roundabout,,188
+R703,N32,P01,1002,Parking 1,,316
+R704,N32,P02,1002,Parking 2,,328
+R705,N32,P03,1002,Parking 3,,184
+R706,N33,N34,Tech Park,301,,70
+R707,N33,N35,Tech Park,804,,108
+R708,N33,N36,Tech Park,803,,85
+R709,N33,J01,Tech Park,Main entrance,,197
+R710,N33,J02,Tech Park,Roundabout,,117
+R711,N33,P01,Tech Park,Parking 1,,175
+R712,N33,P02,Tech Park,Parking 2,,183
+R713,N33,P03,Tech Park,Parking 3,,83
+R714,N34,N35,301,804,,177
+R715,N34,N36,301,803,,154
+R716,N34,J01,301,Main entrance,,199
+R717,N34,J02,301,Roundabout,,179
+R718,N34,P01,301,Parking 1,,172
+R719,N34,P02,301,Parking 2,,146
+R720,N34,P03,301,Parking 3,,28
+R721,N35,N36,804,803,,25
+R722,N35,J01,804,Main entrance,,223
+R723,N35,J02,804,Roundabout,,47
+R724,N35,P01,804,Parking 1,,212
+R725,N35,P02,804,Parking 2,,257
+R726,N35,P03,804,Parking 3,,191
+R727,N36,J01,803,Main entrance,,205
+R728,N36,J02,803,Roundabout,,44
+R729,N36,P01,803,Parking 1,,192
+R730,N36,P02,803,Parking 2,,233
+R731,N36,P03,803,Parking 3,,168
+R732,J01,J02,Main entrance,Roundabout,,183
+R733,J01,P01,Main entrance,Parking 1,,27
+R734,J01,P02,Main entrance,Parking 2,,108
+R735,J01,P03,Main entrance,Parking 3,,227
+R736,J02,P01,Roundabout,Parking 1,,175
+R737,J02,P02,Roundabout,Parking 2,,231
+R738,J02,P03,Roundabout,Parking 3,,199
+R739,P01,P02,Parking 1,Parking 2,,87
+R740,P01,P03,Parking 1,Parking 3,,200
+R741,P02,P03,Parking 2,Parking 3,,169
