@@ -1,0 +1,9 @@
+variant,algorithm,role,routes,shortest_found_pct,mean_extra_m,max_extra_m,mean_extra_pct,mean_walkways,mean_nodes_expanded,median_time_us
+as_measured,BFS,non-AI baseline,741,60.2,34.2,332.0,12.3,4.49,21.25,10.5
+as_measured,DFS,uninformed comparison,741,13.0,381.6,1270.0,209.5,9.84,20.64,13.9
+as_measured,Dijkstra,informed comparison,741,100.0,0.0,0.0,0.0,5.04,21.32,27.9
+as_measured,A*,AI component,741,100.0,0.0,0.0,0.0,5.04,10.26,17.1
+consistent,BFS,non-AI baseline,741,60.2,34.2,332.0,12.3,4.49,21.25,9.8
+consistent,DFS,uninformed comparison,741,13.0,381.6,1270.0,209.5,9.84,20.64,13.5
+consistent,Dijkstra,informed comparison,741,100.0,0.0,0.0,0.0,5.04,21.32,25.7
+consistent,A*,AI component,741,100.0,0.0,0.0,0.0,5.04,10.26,15.8

@@ -1,206 +1,277 @@
-"""Campus Route Finder - Streamlit interface.
+"""Campus Route Finder - Streamlit interface (map-first).
 
-Run from the main project folder:   py -m streamlit run frontend/app.py
-Uses the graph, data checks, A* estimate, DFS and input check from route_finder1.py
-(which reads data/nodes.csv and data/edges.csv).
+Run from the main project folder:   streamlit run frontend/app.py
+Test data:                           streamlit run frontend/app.py -- edges_test.csv
+All route finding comes from the shared package src/campus_route_finder – the same code
+that the experiments and the tests use.
 """
-import contextlib
-import io
 import os
 import sys
 
-# app.py lives in frontend/, route_finder1.py in the main folder, the CSV files in data/.
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, ROOT)   # so "import route_finder1" finds the main folder
-os.chdir(ROOT)
+sys.path.insert(0, os.path.join(ROOT, "src"))   # works with or without "pip install -e ."
 
-import matplotlib.pyplot as plt
-import networkx as nx
-import pandas as pd
+import plotly.graph_objects as go
 import streamlit as st
 
-# Import the route finder quietly (it prints a demo route when loaded).
-with contextlib.redirect_stdout(io.StringIO()) as load_log:
-    import route_finder1 as rf
+from campus_route_finder import CATEGORIES, ROLE, WALK_SPEED_M_PER_MIN, compare_all, load_campus, nearest
 
-G = rf.G
-SPEED = rf.WALK_SPEED_M_PER_MIN
-names = {n: G.nodes[n]["name"] for n in G.nodes}
-types = dict(zip(rf.nodes["id"], rf.nodes["type"]))
+# Optional other edges file in data/, e.g.  streamlit run frontend/app.py -- edges_test.csv
+# (only a .csv argument is used, so other command-line arguments are ignored)
+EDGES_FILE = next((a for a in sys.argv[1:] if a.lower().endswith(".csv")), None)
 
-# ---------- colours (SEEU-style teal + warm accent) ----------
-TEAL, DARK, ACCENT, LIGHT = "#1e4e5c", "#143642", "#f2a541", "#eef4f4"
-ALGO = {
-    "A*":       {"color": "#2e8b57", "role": "AI search",        "desc": "Shortest distance, guided by the straight-line distance to the goal"},
-    "Dijkstra": {"color": "#1e4e5c", "role": "Shortest distance", "desc": "Shortest distance, explores in every direction"},
-    "BFS":      {"color": "#e07b39", "role": "Non-AI baseline",   "desc": "Fewest walkways, ignores metres"},
-    "DFS":      {"color": "#8e5bb5", "role": "Uninformed",        "desc": "Goes deep along one path first"},
+
+@st.cache_resource
+def get_campus(edges_file):
+    return load_campus(edges_file)
+
+
+CG = get_campus(EDGES_FILE)
+names, types = CG.names, CG.types
+SPEED = WALK_SPEED_M_PER_MIN
+
+TEAL, DARK, ORANGE = "#1e4e5c", "#143642", "#f2a541"
+ALGO = {  # colour and short description for each method
+    "A*":       {"rgb": [46, 139, 87],  "hex": "#2e8b57", "light": "#7fe0a8", "desc": "AI search · shortest, guided by the straight line to the goal"},
+    "Dijkstra": {"rgb": [30, 78, 92],   "hex": "#3d8fa6", "light": "#8fd0e3", "desc": "Shortest distance · searches in every direction"},
+    "BFS":      {"rgb": [224, 123, 57], "hex": "#e07b39", "light": "#ffb27f", "desc": "Non-AI baseline · fewest walkways, ignores metres"},
+    "DFS":      {"rgb": [142, 91, 181], "hex": "#8e5bb5", "light": "#cfb3ee", "desc": "Uninformed · goes deep along one path first"},
 }
-TYPE_ICON = {"building": "🏛️", "junction": "🔀", "parking": "🅿️"}
+ICON = {"building": "🏛️", "junction": "🔀", "parking": "🅿️"}
 
-st.set_page_config(page_title="SEEU Campus Route Finder", page_icon="🧭", layout="wide")
-
+st.set_page_config(page_title="SEEU Campus Route Finder", page_icon="🧭", layout="wide",
+                   initial_sidebar_state="collapsed")
 st.markdown(f"""
 <style>
-.block-container {{padding-top: 3.2rem; padding-bottom: 2rem;}}
-.hero {{background: linear-gradient(120deg, {DARK} 0%, {TEAL} 60%, #2f6f7f 100%);
-        border-radius: 18px; padding: 26px 32px; color: white; margin-bottom: 18px;}}
-.hero h1 {{color: white; font-size: 2.1rem; margin: 0 0 4px 0; padding: 0;}}
-.hero p {{color: #d6e7ec; margin: 0; font-size: 1.02rem;}}
-.chips {{margin-top: 14px;}}
-.chip {{display: inline-block; background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.25);
-        border-radius: 999px; padding: 4px 12px; margin: 0 6px 6px 0; font-size: .85rem; color: white;}}
-.chip b {{color: {ACCENT};}}
-.card {{background: white; border: 1px solid #dfe7e8; border-radius: 14px; padding: 16px 18px;
-        border-top: 5px solid var(--c); height: 100%; box-shadow: 0 1px 3px rgba(20,54,66,.06);}}
-.card .name {{font-weight: 700; font-size: 1.05rem; color: {DARK};}}
-.card .role {{font-size: .78rem; color: #6b7a80; text-transform: uppercase; letter-spacing: .04em;}}
-.card .big {{font-size: 1.6rem; font-weight: 700; color: {DARK}; margin-top: 6px;}}
-.card .sub {{color: #52606d; font-size: .92rem;}}
-.badge {{display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: .78rem; font-weight: 600; margin-top: 8px;}}
-.ok {{background: #e3f4ea; color: #1f7a45;}}
-.bad {{background: #fbe9e2; color: #b5523b;}}
-.best {{background: linear-gradient(120deg, #e8f5ee, #f3faf6); border: 1px solid #bfe3cd; border-radius: 16px;
-        padding: 18px 22px; margin: 6px 0 16px 0;}}
-.best .t {{font-size: .8rem; color: #1f7a45; font-weight: 700; text-transform: uppercase; letter-spacing: .05em;}}
-.best .h {{font-size: 1.45rem; font-weight: 700; color: {DARK}; margin: 2px 0;}}
-.step {{display: flex; align-items: center; gap: 12px; padding: 7px 0; border-left: 3px solid {TEAL};
-        margin-left: 12px; padding-left: 16px; position: relative;}}
-.step::before {{content: ""; position: absolute; left: -8px; width: 13px; height: 13px; border-radius: 50%;
-        background: white; border: 3px solid {TEAL};}}
-.step.end::before {{background: {ACCENT}; border-color: {ACCENT};}}
-.step .m {{color: #6b7a80; font-size: .85rem; margin-left: auto;}}
-section[data-testid="stSidebar"] {{background: {LIGHT};}}
-div.stButton > button[kind="primary"] {{background: {TEAL}; border-color: {TEAL}; font-weight: 600;}}
-div.stButton > button[kind="primary"]:hover {{background: {DARK}; border-color: {DARK};}}
-</style>
-""", unsafe_allow_html=True)
+.block-container {{padding-top: 3.4rem; padding-bottom: 1.5rem; max-width: 1400px;}}
+.brand {{display:flex; align-items:center; gap:12px; margin-bottom: 6px;}}
+.brand .logo {{background:{TEAL}; color:white; border-radius:12px; width:42px; height:42px;
+               display:flex; align-items:center; justify-content:center; font-size:22px;}}
+.brand h1 {{font-size:1.55rem; margin:0; padding:0; color:{DARK};}}
+.brand p {{margin:0; color:#5b6b72; font-size:.9rem;}}
+.card {{background:white; border:1px solid #e3eaeb; border-radius:16px; padding:18px 20px;
+        box-shadow:0 2px 10px rgba(20,54,66,.06);}}
+.eyebrow {{font-size:.72rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#2e8b57;}}
+.big {{font-size:2.3rem; font-weight:800; color:{DARK}; line-height:1.1; margin-top:4px;}}
+.big span {{font-size:1.1rem; font-weight:600; color:#5b6b72; margin-left:6px;}}
+.route {{color:#5b6b72; font-size:.92rem; margin-top:2px;}}
+.steps {{margin-top:14px;}}
+.step {{display:flex; align-items:center; gap:10px; padding:6px 0 6px 18px; position:relative;
+        border-left:3px solid #d6e3e5; margin-left:8px; font-size:.93rem;}}
+.step::before {{content:""; position:absolute; left:-8px; width:13px; height:13px; border-radius:50%;
+        background:white; border:3px solid {TEAL};}}
+.step.a::before {{background:{TEAL};}}
+.step.b::before {{background:{ORANGE}; border-color:{ORANGE};}}
+.step .m {{margin-left:auto; color:#8a989d; font-size:.8rem; white-space:nowrap; padding-left:8px;}}
+.algo {{display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid #eef2f3;}}
+.algo:last-child {{border-bottom:none;}}
+.dot {{width:12px; height:12px; border-radius:50%; flex:none;}}
+.algo .n {{font-weight:700; color:{DARK}; width:72px;}}
+.algo .d {{color:#5b6b72; font-size:.8rem; flex:1;}}
+.algo .v {{font-weight:700; color:{DARK}; text-align:right; min-width:64px;}}
+.tiles {{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:6px 0 14px;}}
+.tile {{background:#15202b; border-radius:14px; padding:14px 16px; color:#c9d6dc; position:relative; overflow:hidden;}}
+.tile .bar {{position:absolute; left:0; top:0; bottom:0; width:5px;}}
+.tile .name {{font-weight:700; font-size:.95rem;}}
+.tile .role {{font-size:.7rem; text-transform:uppercase; letter-spacing:.06em; color:#8fa3ad;}}
+.tile .km {{font-size:1.9rem; font-weight:800; color:white; line-height:1.15; margin-top:6px;}}
+.tile .km span {{font-size:.85rem; font-weight:600; color:#8fa3ad; margin-left:4px;}}
+.tile .foot {{font-size:.78rem; margin-top:6px; color:#a9b8bf;}}
+.tile .pill {{display:inline-block; border-radius:999px; padding:1px 8px; font-size:.72rem; font-weight:700; margin-right:6px;}}
+.pill.ok {{background:#1d4d36; color:#7fe0a8;}}
+.pill.bad {{background:#4d2a22; color:#ffb39e;}}
+.tile.off {{opacity:.35;}}
+.ok {{color:#1f7a45; font-size:.75rem; font-weight:700;}}
+.bad {{color:#b5523b; font-size:.75rem; font-weight:700;}}
+</style>""", unsafe_allow_html=True)
 
-st.markdown(f"""
-<div class="hero">
-  <h1>🧭 SEEU Campus Route Finder</h1>
-  <p>Find the shortest walking route between two places on the SEEU Tetovo campus.</p>
-  <div class="chips">
-    <span class="chip"><b>{G.number_of_nodes()}</b> locations</span>
-    <span class="chip"><b>{G.number_of_edges()}</b> walkways</span>
-    <span class="chip"><b>{SPEED}</b> m per minute walking speed</span>
-    <span class="chip"><b>A*</b> AI search vs <b>BFS</b> baseline</span>
-  </div>
-</div>
-""", unsafe_allow_html=True)
+# ---------- header + search bar ----------
+st.markdown(f"""<div class="brand"><div class="logo">🧭</div><div>
+<h1>SEEU Campus Route Finder</h1>
+<p>{len(CG.nodes)} places · {sum(1 for _ in CG.edges())} walkways · walking speed {SPEED} m/min ·
+A* (AI) compared with BFS, DFS and Dijkstra</p></div></div>""", unsafe_allow_html=True)
 
-# ---------- Input (sidebar) ----------
-options = sorted(G.nodes, key=lambda n: names[n].lower())
-label = lambda n: f"{TYPE_ICON.get(types.get(n), '📍')}  {names[n]}"
+options = sorted(CG.nodes, key=lambda n: names[n].lower())
+label = lambda n: f"{ICON.get(types.get(n), '📍')}  {names[n]}"
+st.session_state.setdefault("start", "J01" if "J01" in options else options[0])
+st.session_state.setdefault("goal", "N05" if "N05" in options else options[1])
 
-with st.sidebar:
-    st.markdown("### 📍 Plan your walk")
-    start = st.selectbox("From", options, index=options.index("J01"), format_func=label)
-    goal = st.selectbox("To", options, index=options.index("N05"), format_func=label)
-    st.markdown("### ⚙️ Algorithms")
-    algos = [a for a in ALGO if st.checkbox(f"{a} · {ALGO[a]['role']}", value=True)]
-    go = st.button("Find route", type="primary", width="stretch")
-    st.caption("A* is the AI component: it uses the straight-line distance to the goal "
-               "to search in the right direction.")
 
-if go:
-    st.session_state["query"] = (start, goal, tuple(algos))
+def swap():
+    st.session_state["start"], st.session_state["goal"] = st.session_state["goal"], st.session_state["start"]
+
+
+c1, cs, c2, c3 = st.columns([5, 0.7, 5, 2], vertical_alignment="bottom")
+start = c1.selectbox("From", options, key="start", format_func=label)
+cs.button("⇄", on_click=swap, help="Swap start and destination", use_container_width=True)
+goal = c2.selectbox("To", options, key="goal", format_func=label)
+with c3.popover("⚙️ Methods", use_container_width=True):
+    chosen = [a for a in ALGO if st.checkbox(f"{a} – {ROLE[a]}", value=True)]
+    if CG.skipped:
+        st.caption(f"{len(CG.skipped)} walkways skipped by the data checks:")
+        for a, b, reason in CG.skipped:
+            st.caption(f"{a} – {b}: {reason}")
+
+# ---------- route options ----------
+o1, o2, o3, o4 = st.columns([4, 4, 3, 3])
+EDGE_LABEL = {}
+for a, b, _ in CG.edges():
+    EDGE_LABEL[f"{names[a].split(' (')[0][:28]} – {names[b].split(' (')[0][:28]}"] = (a, b)
+closed_labels = o1.multiselect("🚧 Close walkways", sorted(EDGE_LABEL), placeholder="e.g. construction",
+                               help="Closed walkways are not used; the route changes immediately.")
+closed = [EDGE_LABEL[l] for l in closed_labels]
+avoid = o2.multiselect("⛔ Avoid places", [n for n in options if n not in (start, goal)],
+                       format_func=lambda n: names[n], placeholder="e.g. a crowded building",
+                       help="The route will not pass through these places.")
+speed_name = o3.select_slider("🚶 Walking speed", ["Slow", "Normal", "Fast"], value="Normal",
+                              help="Slow 60, normal 80, fast 100 metres per minute.")
+speed = {"Slow": 60, "Normal": WALK_SPEED_M_PER_MIN, "Fast": 100}[speed_name]
+show_search = o4.selectbox("🔍 Show search of", ["Off"] + list(ALGO), index=0,
+                           help="Highlights every place the method explored, numbered in order.")
+
+message, results = (compare_all(CG, start, goal, chosen, closed=closed, avoid=avoid, speed=speed)
+                    if chosen else ("Choose at least one method.", []))
+
+
+# ---------- map ----------
+NUDGE = {"N17": (-7.0, -4.1), "N18": (7.0, 4.1), "N09": (-12, 0), "N15": (8, -4)}   # drawing only
+XY = {n: (CG.xy[n][0] + NUDGE.get(n, (0, 0))[0], CG.xy[n][1] + NUDGE.get(n, (0, 0))[1]) for n in CG.nodes}
+
 
 def short(n):
     first = names[n].split(" ")[0]
     return first if first[0].isdigit() else names[n]
 
-def find(name, s, t):
-    if name == "BFS":
-        return nx.shortest_path(G, s, t)
-    if name == "DFS":
-        return rf.dfs_path(G, s, t)
-    if name == "Dijkstra":
-        return nx.dijkstra_path(G, s, t, weight="weight")
-    return nx.astar_path(G, s, t, heuristic=rf.straight_line, weight="weight")
 
-def draw_map(results, s, t):
-    NUDGE = {"N17": (-7.0, -4.1), "N18": (7.0, 4.1), "N09": (-12, 0), "N15": (8, -4)}
-    pos = {n: (rf.XY[n][0] + NUDGE.get(n, (0, 0))[0], rf.XY[n][1] + NUDGE.get(n, (0, 0))[1]) for n in G}
-    fig, ax = plt.subplots(figsize=(8, 9))
-    fig.patch.set_facecolor("white"); ax.set_facecolor("#f7faf9")
-    nx.draw_networkx_edges(G, pos, ax=ax, edge_color="#cfdcdd", width=2.5)
-    widths = {1: [5], 2: [9, 4], 3: [11, 7, 3.5], 4: [13, 9, 5.5, 2.5]}[len(results)]
-    for k, (name, path, _) in enumerate(results):
-        nx.draw_networkx_edges(G, pos, edgelist=list(zip(path, path[1:])), ax=ax,
-                               edge_color=ALGO[name]["color"], width=widths[k], alpha=.9, label=name)
-    fill = {"building": "#ffffff", "junction": "#fde7c2", "parking": "#dfe7ea"}
-    nx.draw_networkx_nodes(G, pos, ax=ax, node_size=260, edgecolors=TEAL, linewidths=1.2,
-                           node_color=[fill.get(types.get(n), "white") for n in G])
-    nx.draw_networkx_nodes(G, pos, nodelist=[s], ax=ax, node_color=TEAL, edgecolors="white", node_size=650, linewidths=2)
-    nx.draw_networkx_nodes(G, pos, nodelist=[t], ax=ax, node_color=ACCENT, edgecolors="white", node_size=650, linewidths=2)
-    nx.draw_networkx_labels(G, pos, labels={n: short(n) for n in G if n not in (s, t)}, ax=ax, font_size=7, font_color=DARK)
-    nx.draw_networkx_labels(G, pos, labels={s: "A", t: "B"}, ax=ax, font_size=10, font_color="white", font_weight="bold")
-    ax.legend(loc="lower left", frameon=False, fontsize=9)
-    ax.set_aspect("equal"); ax.axis("off")
-    plt.tight_layout()
+def line_xy(pairs):
+    xs, ys = [], []
+    for a, b in pairs:
+        xs += [XY[a][0], XY[b][0], None]
+        ys += [XY[a][1], XY[b][1], None]
+    return xs, ys
+
+
+def campus_map(results):
+    fig = go.Figure()
+    xs, ys = line_xy((a, b) for a, b, _ in CG.edges())
+    fig.add_trace(go.Scatter(x=xs, y=ys, mode="lines", line=dict(color="#c9d7da", width=3),
+                             hoverinfo="skip", showlegend=False))
+    widths = {"DFS": 4, "BFS": 6, "Dijkstra": 11, "A*": 5}
+    for r in sorted(results, key=lambda r: r["algorithm"] == "A*"):          # A* on top
+        if r["path"]:
+            xs, ys = line_xy(zip(r["path"], r["path"][1:]))
+            fig.add_trace(go.Scatter(x=xs, y=ys, mode="lines", name=f"{r['algorithm']} · {r['distance_m']:.0f} m",
+                                     line=dict(color=ALGO[r["algorithm"]]["hex"], width=widths[r["algorithm"]]),
+                                     hoverinfo="name", legendrank={"A*": 1, "Dijkstra": 2, "BFS": 3, "DFS": 4}[r["algorithm"]]))
+    others = [n for n in CG.nodes if n not in (start, goal)]
+    fig.add_trace(go.Scatter(x=[XY[n][0] for n in others], y=[XY[n][1] for n in others], mode="markers+text",
+                             text=[short(n) for n in others], textposition="top center",
+                             textfont=dict(size=10, color=DARK),
+                             marker=dict(size=10, color="white", line=dict(color=TEAL, width=2)),
+                             customdata=[names[n] for n in others], hovertemplate="%{customdata}<extra></extra>",
+                             showlegend=False))
+    if closed:
+        xs, ys = line_xy(closed)
+        fig.add_trace(go.Scatter(x=xs, y=ys, mode="lines", name="🚧 closed",
+                                 line=dict(color="#d64545", width=7, dash="dot"), hoverinfo="name"))
+    shown = next((r for r in results if r["algorithm"] == show_search), None)
+    if shown:
+        ex = [n for n in shown["explored"] if n not in (start, goal)]
+        fig.add_trace(go.Scatter(x=[XY[n][0] for n in ex], y=[XY[n][1] for n in ex], mode="markers+text",
+                                 text=[str(shown["explored"].index(n) + 1) for n in ex],
+                                 textfont=dict(color="white", size=10),
+                                 marker=dict(size=20, color=ALGO[show_search]["hex"], opacity=.9,
+                                             line=dict(color="white", width=2)),
+                                 name=f"🔍 {show_search} explored {shown['expanded']}",
+                                 customdata=[names[n] for n in ex],
+                                 hovertemplate="%{customdata} · explored as no. %{text}<extra></extra>"))
+    if avoid:
+        fig.add_trace(go.Scatter(x=[XY[n][0] for n in avoid], y=[XY[n][1] for n in avoid], mode="markers",
+                                 marker=dict(size=22, color="rgba(214,69,69,.15)", symbol="x",
+                                             line=dict(color="#d64545", width=2)),
+                                 name="⛔ avoided", customdata=[names[n] for n in avoid],
+                                 hovertemplate="%{customdata} (avoided)<extra></extra>"))
+    for n, colour, letter in ((start, TEAL, "A"), (goal, ORANGE, "B")):
+        fig.add_trace(go.Scatter(x=[XY[n][0]], y=[XY[n][1]], mode="markers+text", text=[letter],
+                                 textfont=dict(color="white", size=13, family="Arial Black"),
+                                 marker=dict(size=26, color=colour, line=dict(color="white", width=3)),
+                                 hovertemplate=f"{names[n]}<extra></extra>", showlegend=False))
+    fig.update_layout(height=600, margin=dict(l=0, r=0, t=0, b=0), plot_bgcolor="#f3f7f7",
+                      paper_bgcolor="#f3f7f7", dragmode="pan", hoverlabel=dict(bgcolor="white"),
+                      legend=dict(orientation="h", x=0.01, y=0.01, bgcolor="rgba(255,255,255,.85)",
+                                  font=dict(size=12)))
+    fig.update_xaxes(visible=False)
+    fig.update_yaxes(visible=False, scaleanchor="x", scaleratio=1)
     return fig
 
-query = st.session_state.get("query")
-if not query:
-    st.info("👈 Choose where you start and where you want to go, then press **Find route**.")
-else:
-    s, t, chosen = query
-    message = rf.check_input(s, t)
+
+if not message:
+    best = min(r["distance_m"] for r in results)
+    by_name = {r["algorithm"]: r for r in results}
+    html = ""
+    for a in ALGO:
+        r = by_name.get(a)
+        if r is None:
+            html += (f'<div class="tile off"><div class="bar" style="background:{ALGO[a]["hex"]}"></div>'
+                     f'<div class="name">{a}</div><div class="role">{ROLE[a]}</div>'
+                     f'<div class="km">–</div><div class="foot">not selected</div></div>')
+            continue
+        extra = r["distance_m"] - best
+        pill = ('<span class="pill ok">shortest</span>' if abs(extra) < 1e-6
+                else f'<span class="pill bad">+{extra:.0f} m</span>')
+        html += (f'<div class="tile"><div class="bar" style="background:{ALGO[a]["hex"]}"></div>'
+                 f'<div class="name" style="color:{ALGO[a]["light"]}">{a}</div><div class="role">{ROLE[a]}</div>'
+                 f'<div class="km">{r["distance_m"]:.0f} m<span>{r["minutes"]} min</span></div>'
+                 f'<div class="foot">{pill}{r["expanded"]} places explored</div></div>')
+    st.markdown(f'<div class="tiles">{html}</div>', unsafe_allow_html=True)
+
+left, right = st.columns([3, 2], gap="large")
+with left:
+    st.plotly_chart(campus_map(results), use_container_width=True,
+                    config={"scrollZoom": True, "displaylogo": False,
+                            "modeBarButtonsToRemove": ["select2d", "lasso2d", "autoScale2d"]})
+    st.caption("Places at their real Google Maps positions · scroll to zoom, drag to move, "
+               "hover a place for its name, click a route in the legend to hide it")
+
+with right:
     if message:
         st.warning(message)
-    elif not chosen:
-        st.warning("Choose at least one algorithm.")
     else:
-        results = [(a, find(a, s, t), None) for a in chosen]
-        results = [(a, p, nx.path_weight(G, p, weight="weight")) for a, p, _ in results]
-        best_d = min(d for _, _, d in results)
-        rec = next((r for r in results if r[0] == "A*"), min(results, key=lambda r: r[2]))
-        name, path, dist = rec
+        rec = next((r for r in results if r["algorithm"] == "A*"), min(results, key=lambda r: r["distance_m"]))
+        steps, walked = "", 0.0
+        for i, n in enumerate(rec["path"]):
+            if i:
+                walked += CG.weight(rec["path"][i - 1], n)
+            cls = "a" if i == 0 else "b" if i == len(rec["path"]) - 1 else ""
+            steps += (f'<div class="step {cls}">{ICON.get(types.get(n), "📍")} {names[n]}'
+                      f'<span class="m">{walked:.0f} m</span></div>')
+        st.markdown(f"""<div class="card">
+          <div class="eyebrow">✅ Recommended route · {rec['algorithm']}</div>
+          <div class="big">{rec['minutes']} min<span>{rec['distance_m']:.0f} m · {rec['walkways']} walkways</span></div>
+          <div class="route">{names[start]} → {names[goal]}</div>
+          <div class="steps">{steps}</div></div>""", unsafe_allow_html=True)
 
-        st.markdown(f"""
-        <div class="best">
-          <div class="t">✅ Recommended route · {name}</div>
-          <div class="h">{names[s]} → {names[t]}</div>
-          <div class="sub">🚶 <b>{dist:.0f} m</b> &nbsp;·&nbsp; ⏱️ <b>{dist / SPEED:.1f} min</b> &nbsp;·&nbsp; 🛤️ <b>{len(path) - 1}</b> walkways</div>
-        </div>""", unsafe_allow_html=True)
+        notes = []
+        if closed:
+            notes.append(f"🚧 {len(closed)} walkway(s) closed")
+        if avoid:
+            notes.append("⛔ avoiding " + ", ".join(names[n] for n in avoid))
+        if speed != WALK_SPEED_M_PER_MIN:
+            notes.append(f"🚶 {speed_name.lower()} walking ({speed} m/min)")
+        if notes:
+            st.info(" · ".join(notes))
+        st.caption("A* is the AI component: it adds the straight-line distance to the goal (f = g + h), "
+                   "so it explores fewer places than Dijkstra and still finds the shortest route.")
 
-        tab_map, tab_dir, tab_cmp = st.tabs(["🗺️ Map", "🧾 Directions", "📊 Compare algorithms"])
-
-        with tab_map:
-            left, right = st.columns([3, 2])
-            with left:
-                st.pyplot(draw_map(results, s, t))
-            with right:
-                grid = st.columns(2)
-                for i, (a, p, d) in enumerate(results):
-                    ok = abs(d - best_d) < 1e-6
-                    badge = '<span class="badge ok">shortest route</span>' if ok else f'<span class="badge bad">+{d - best_d:.0f} m longer</span>'
-                    grid[i % 2].markdown(f"""
-                    <div class="card" style="--c:{ALGO[a]['color']}; margin-bottom:12px">
-                      <div class="role">{ALGO[a]['role']}</div>
-                      <div class="name">{a}</div>
-                      <div class="big">{d:.0f} m</div>
-                      <div class="sub">⏱️ {d / SPEED:.1f} min · {len(p) - 1} walkways</div>
-                      {badge}
-                    </div>""", unsafe_allow_html=True)
-                st.caption("🟢 A = start · 🟠 B = destination · positions from real latitude/longitude")
-
-        with tab_dir:
-            st.markdown(f"#### Step by step ({name})")
-            html, walked = "", 0.0
-            for i, n in enumerate(path):
-                if i:
-                    walked += G[path[i - 1]][n]["weight"]
-                cls = "step end" if i in (0, len(path) - 1) else "step"
-                html += f'<div class="{cls}">{TYPE_ICON.get(types.get(n), "📍")} <b>{names[n]}</b><span class="m">{walked:.0f} m</span></div>'
-            st.markdown(html, unsafe_allow_html=True)
-
-        with tab_cmp:
-            table = pd.DataFrame([{"Algorithm": a, "Role": ALGO[a]["role"], "Distance (m)": round(d),
-                                   "Walking time (min)": round(d / SPEED, 1), "Walkways": len(p) - 1,
-                                   "Extra vs shortest (m)": round(d - best_d)} for a, p, d in results])
-            st.dataframe(table, hide_index=True, width="stretch")
-            st.bar_chart(table.set_index("Algorithm")["Distance (m)"], color=TEAL, height=260)
-            st.caption(" · ".join(f"**{a}**: {ALGO[a]['desc']}" for a in chosen))
-
+    # ---------- nearest ... ----------
+    st.markdown(f'<div class="eyebrow" style="color:{TEAL};margin-top:18px">📍 Nearest from {names[start]}</div>',
+                unsafe_allow_html=True)
+    category = st.selectbox("Find the nearest", list(CATEGORIES), label_visibility="collapsed")
+    near = nearest(CG, start, category, closed=closed, speed=speed)
+    if not near:
+        st.caption("Nothing of this kind can be reached.")
+    for i, hit in enumerate(near):
+        n1, n2 = st.columns([4, 1.4], vertical_alignment="center")
+        n1.markdown(f"**{hit['name']}** · {hit['distance_m']:.0f} m · {hit['minutes']} min")
+        n2.button("Go", key=f"go_{hit['id']}", use_container_width=True,
+                  on_click=lambda n=hit["id"]: st.session_state.update(goal=n))

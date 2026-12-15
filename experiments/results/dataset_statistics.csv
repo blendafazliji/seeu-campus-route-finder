@@ -1,0 +1,24 @@
+Statistic,Value
+Locations,39
+  buildings,34
+  junctions,2
+  parking areas,3
+Walkways,55
+Blocked walkways,0
+Missing distances,0
+Duplicate walkways,0
+Walkways skipped by the data checks,0
+Connected groups,1
+Walkway length – min (m),14
+Walkway length – mean (m),62.4
+Walkway length – median (m),50.0
+Walkway length – max (m),250
+Walkway length – std (m),42.5
+Total walkway length (m),3433
+Connections per location – mean,2.82
+Connections per location – min / max,1 / 6
+Dead ends (1 connection),4
+Shortest route between two locations – mean (m),243.0
+"Longest shortest route (diameter, m)",693.0
+Walkways shorter than the straight line,0 of 55
+Test routes (every pair of locations),741

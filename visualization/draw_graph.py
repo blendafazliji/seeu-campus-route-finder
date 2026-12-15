@@ -1,22 +1,22 @@
-import math
-import pandas as pd
-import networkx as nx
+"""Draw the campus graph at real positions (lat/lon -> metres east/north of the Main entrance).
+
+Run from the main project folder:   python visualization/draw_graph.py
+Uses the shared package src/campus_route_finder for the data and the coordinates.
+"""
+import os
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "src"))
+
 import matplotlib.pyplot as plt
+import networkx as nx
 
-nodes = pd.read_csv("data/nodes.csv")
-edges = pd.read_csv("data/edges.csv")
+from campus_route_finder import load_campus
 
-lat0, lon0 = nodes.loc[nodes["id"] == "J01", ["lat", "lon"]].iloc[0]
-nodes["x"] = (nodes["lon"] - lon0) * math.cos(math.radians(lat0)) * 111320
-nodes["y"] = (nodes["lat"] - lat0) * 110540
-
-G = nx.Graph()
-for r in nodes.itertuples():
-    G.add_node(r.id, name=r.name, type=r.type)
-for r in edges.itertuples():
-    G.add_edge(r._1, r.to, weight=r.distance_m)
-
-pos = {r.id: (r.x, r.y) for r in nodes.itertuples()}
+CG = load_campus()
+G = CG.to_networkx()
+pos = dict(CG.xy)
 colors = {"building": "#9cc5c0", "junction": "#f4c542", "parking": "#c8d3d6"}
 
 # Walkways that are not straight on campus: (from, to): how much they bend
@@ -65,6 +65,6 @@ ax.set_ylabel("metres north of Main entrance")
 ax.set_title(f"SEEU campus graph at real positions "
              f"({G.number_of_nodes()} locations, {G.number_of_edges()} walkways)")
 plt.tight_layout()
-plt.savefig("campus_graph_map.png", dpi=200)
+plt.savefig(os.path.join(ROOT, "docs", "images", "campus_graph_map.png"), dpi=200)
 plt.show()
-print("Connected groups:", nx.number_connected_components(G))
+print("Connected groups:", CG.connected_groups())

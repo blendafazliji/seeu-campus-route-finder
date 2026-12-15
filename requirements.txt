@@ -1,0 +1,8 @@
+# Install everything from the main project folder:   pip install -r requirements.txt
+pandas>=2.0
+networkx>=3.0      # only for visualization/draw_graph.py
+matplotlib>=3.7
+streamlit>=1.40
+plotly>=5.20       # interactive map in the app
+pytest>=8.0
+-e .               # installs the shared package src/campus_route_finder

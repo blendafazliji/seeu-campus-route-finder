@@ -1,0 +1,5 @@
+algorithm,role,routes,shortest_found_pct,mean_extra_m,mean_nodes_expanded
+BFS,non-AI baseline,741,60.2,34.2,21.25
+DFS,uninformed comparison,741,13.0,381.6,20.64
+Dijkstra,informed comparison,741,100.0,0.0,21.32
+A*,AI component,741,100.0,0.0,10.26
