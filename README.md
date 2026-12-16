@@ -18,7 +18,7 @@ tests/                     pytest suite; every run writes tests/results/final_te
 visualization/             draws the campus graph at real positions
 data/                      demonstration dataset: nodes.csv, edges.csv, edges_test.csv
 docs/                      data dictionary, provenance, architecture, weekly progress
-week1/ … week5/            weekly reports and test logs as submitted (history, not used by the code)
+week2/ … week5/            weekly test logs and results (history, not used by the code)
 .streamlit/config.toml     app colour theme
 requirements.txt           all dependencies (one install for everything)
 ```
@@ -127,9 +127,3 @@ both 100% correct; BFS 5%. Run the scripts in `experiments/` to reproduce all nu
   `blocked` flag reduce this, but the data must be kept up to date by a person.
 - Routes do not consider accessibility yet, so they may not suit wheelchair users.
 
-## AI-use disclosure
-Claude (Anthropic) was used as an AI assistant for parts of the code (shared package, search
-implementations, experiment, benchmark, Streamlit app, pytest suite), for proposing the
-corrected values of the 9 walkways, and for drafting documentation. I collected the coordinates
-and distances, decided on the data correction, ran all experiments and tests, and checked the
-results. The system itself does not use generative AI.

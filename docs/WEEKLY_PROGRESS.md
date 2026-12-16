@@ -1,9 +1,7 @@
-# Weekly progress (Weeks 1–5)
+# Weekly progress (Weeks 1–6)
 
-Short Markdown summary of each checkpoint. The full weekly reports, test logs and slides of
-each week are kept unchanged in the folders `week1/` – `week5/` (they describe the project at
-that time). The code as it was at the end of Weeks 4 and 5 is preserved with the Git tags
-`week4` and `week5`; the current code and results are in `src/`, `experiments/` and `tests/`.
+Short Markdown summary of each checkpoint. The full weekly reports and slides were submitted in Google Classroom; 
+the code and files of Weeks 4 and 5 are preserved with the Git tags week4 and week5.
 
 ## Week 1 – Project definition
 Problem: new students and visitors do not know the shortest walking route between campus
@@ -32,8 +30,7 @@ locations (A* 939 vs Dijkstra 2,367 expanded). Streamlit app redesigned.
 
 ## Week 6 – Final version (this repository)
 Professor feedback implemented: one shared package `src/campus_route_finder`, automated
-pytest suite (51 tests) replacing the manual CSV test logs, data v1.2 (new walkway Main
-entrance – LH3, 250 m), root `requirements.txt`, obsolete
+pytest suite (51 tests) replacing the manual CSV test logs, data v1.2, root `requirements.txt`, obsolete
 files removed, documentation in Markdown. New app design (map-first with algorithm tiles) and
 user features: close walkways, avoid places, walking speed, show the search of each method,
 nearest place. See the README for final results, defects and limitations.

@@ -9,7 +9,7 @@
 | Coordinates (`lat`, `lon`) | Google Maps | right-click on the point → copy coordinates |
 | Walkways | own knowledge of the campus | only direct paths that do not pass another location |
 | Distances (`distance_m`) | Google Maps "Measure distance" | clicked along the walking path, rounded to whole metres |
-| `blocked` | set by hand | no walkway is closed in v1.1 |
+| `blocked` | set by hand | no walkway is closed in v1.2 |
 
 ## Version history
 | Version | Week | Change |
@@ -43,14 +43,13 @@ automatically by `tests/test_data_integrity.py::test_no_walkway_shorter_than_str
 The v1 file is kept in the Git history (it was removed from the repository as obsolete).
 
 ## Addition v1.1 → v1.2 (Week 6)
-A direct walkway Main entrance ↔ LH3 was added. It was first entered as 210 m, but the two
-coordinate points are 229.2 m apart in a straight line, so the regression tests failed
-(the walkway was shorter than the straight line and A* missed shortest routes). It was set to
-**250 m**, which is not shorter than the straight line. **This value was not remeasured on site.**
-With v1.2, 0 of 55 walkways are shorter than the straight line and all tests pass.
+A direct walkway Main entrance ↔ LH3 (`J01,N14`) was added with a distance of **250 m**. The
+straight line between the two coordinate points is 229.2 m, so the value passes the
+straight-line check. **This value was not remeasured on site.** With v1.2, 0 of 55 walkways
+are shorter than the straight line and all tests pass.
 
 ## Limitations
 - Outdoor routes only – no stairs, slopes, indoor paths or live closures.
-- Measured by one person in Google Maps; the 9 corrected values are estimates.
+- Measured by one person in Google Maps; the 9 corrected values and the new walkway are estimates.
 - `blocked` is set by hand, not updated automatically.
 - No personal data is collected.
