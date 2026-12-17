@@ -75,7 +75,7 @@ def dataset_statistics():
 
     import matplotlib.pyplot as plt
     fig, axes = plt.subplots(1, 2, figsize=(12, 3.8))
-    axes[0].hist(d, bins=range(0, 160, 10), color="#1f4e5c", edgecolor="white")
+    axes[0].hist(d, bins=range(0, int(max(d)) + 20, 10), color="#1f4e5c", edgecolor="white")
     axes[0].set_title("Walkway lengths (m)", loc="left")
     axes[0].set_ylabel("walkways")
     counts = pd.Series(degrees).value_counts().sort_index()

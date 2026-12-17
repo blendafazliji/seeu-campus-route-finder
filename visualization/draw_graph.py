@@ -65,6 +65,7 @@ ax.set_ylabel("metres north of Main entrance")
 ax.set_title(f"SEEU campus graph at real positions "
              f"({G.number_of_nodes()} locations, {G.number_of_edges()} walkways)")
 plt.tight_layout()
+os.makedirs(os.path.join(ROOT, "docs", "images"), exist_ok=True)
 plt.savefig(os.path.join(ROOT, "docs", "images", "campus_graph_map.png"), dpi=200)
 plt.show()
 print("Connected groups:", CG.connected_groups())
