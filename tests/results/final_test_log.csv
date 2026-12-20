@@ -1,52 +1,52 @@
 test_id,area,test,what_it_checks,result,seconds,date
-FT01,User interface,test_app_finds_default_route,"The app starts, finds Main entrance → 305 and recommends the A* route of 245 m.",PASS,0.488,2026-12-17 09:39
-FT02,User interface,test_app_warns_for_same_start_and_destination,Choosing the same start and destination shows a warning instead of an error.,PASS,0.211,2026-12-17 09:39
-FT03,User interface,test_app_closed_walkway_changes_route,Closing 814 – Roundabout in the app changes the recommended route to 367 m.,PASS,0.252,2026-12-17 09:39
-FT04,User interface,test_app_nearest_go_sets_destination,"Pressing ""Go"" next to the nearest parking makes it the destination.",PASS,0.225,2026-12-17 09:39
-FT05,Data integrity,test_nodes_have_required_columns_and_unique_ids,"nodes.csv has id, name, type, lat, lon and every ID is unique.",PASS,0.0,2026-12-17 09:39
-FT06,Data integrity,test_node_types_and_coordinates_are_valid,Every location has a known type and coordinates on the SEEU campus.,PASS,0.002,2026-12-17 09:39
-FT07,Data integrity,test_edge_ids_exist_in_nodes,Every from/to ID in edges.csv exists in nodes.csv.,PASS,0.001,2026-12-17 09:39
-FT08,Data integrity,test_edge_weights_are_valid,Every walkway has a numeric distance greater than 0.,PASS,0.001,2026-12-17 09:39
-FT09,Data integrity,test_blocked_values_are_true_or_false,The blocked column only contains TRUE or FALSE.,PASS,0.004,2026-12-17 09:39
-FT10,Data integrity,test_no_duplicate_or_self_walkways,No walkway appears twice (in either direction) and none connects a place to itself.,PASS,0.002,2026-12-17 09:39
-FT11,Data integrity,test_no_walkway_skipped_when_loading,Loading the real data skips no walkway (all data checks pass).,PASS,0.0,2026-12-17 09:39
-FT12,Data integrity,test_graph_is_connected,Every location can be reached from every other location (1 connected group).,PASS,0.0,2026-12-17 09:39
-FT13,Data integrity,test_no_walkway_shorter_than_straight_line,No walkway is shorter than the straight line between its points (regression test for the Week 5 fix).,PASS,0.0,2026-12-17 09:39
-FT14,Data integrity,test_dataset_size,The demonstration dataset has 39 locations and 55 walkways.,PASS,0.001,2026-12-17 09:39
-FT15,Edge cases,test_same_start_and_destination,"Same start and destination gives ""You are already there (0 m)."" and no search.",PASS,0.0,2026-12-17 09:39
-FT16,Edge cases,test_unknown_location[N99-J01],"An unknown or empty location ID gives ""Error: location not found."".",PASS,0.0,2026-12-17 09:39
-FT17,Edge cases,test_unknown_location[J01-N99],"An unknown or empty location ID gives ""Error: location not found."".",PASS,0.0,2026-12-17 09:39
-FT18,Edge cases,test_unknown_location[-J01],"An unknown or empty location ID gives ""Error: location not found."".",PASS,0.0,2026-12-17 09:39
-FT19,Edge cases,test_disconnected_location_has_no_route,"A location without walkways gives ""No route found."" and every method returns no path.",PASS,0.001,2026-12-17 09:39
-FT20,Edge cases,test_route_ignores_blocked_walkway,"When a walkway is blocked, routes avoid it and A* still matches Dijkstra.",PASS,0.004,2026-12-17 09:39
-FT21,Edge cases,test_valid_input_returns_all_four_methods,"A valid request returns a result for BFS, DFS, Dijkstra and A*.",PASS,0.001,2026-12-17 09:39
-FT22,User features,test_closed_walkway_gives_new_route,Closing 814 – Roundabout changes Main entrance → 305 from 245 m to a 367 m detour.,PASS,0.0,2026-12-17 09:39
-FT23,User features,test_closed_walkway_direction_does_not_matter,A closed walkway is closed in both directions (814 – Roundabout = Roundabout – 814).,PASS,0.0,2026-12-17 09:39
-FT24,User features,test_closing_the_only_walkway_gives_no_route,"Closing the only walkway to a dead end (Roundabout – 813) gives ""No route found."".",PASS,0.001,2026-12-17 09:39
-FT25,User features,test_avoided_place_is_not_on_the_route,"An avoided place (814) never appears on the route, and A* still equals Dijkstra.",PASS,0.0,2026-12-17 09:39
-FT26,User features,test_start_and_destination_cannot_be_avoided,"Avoiding the start or destination is ignored, so a route is still found.",PASS,0.0,2026-12-17 09:39
-FT27,User features,test_walking_speed_changes_time[60-4.1],"Walking time follows the chosen speed (245 m: slow 4.1, normal 3.1, fast 2.5 min).",PASS,0.001,2026-12-17 09:39
-FT28,User features,test_walking_speed_changes_time[80-3.1],"Walking time follows the chosen speed (245 m: slow 4.1, normal 3.1, fast 2.5 min).",PASS,0.0,2026-12-17 09:39
-FT29,User features,test_walking_speed_changes_time[100-2.5],"Walking time follows the chosen speed (245 m: slow 4.1, normal 3.1, fast 2.5 min).",PASS,0.0,2026-12-17 09:39
-FT30,User features,test_search_order_is_recorded,"Each result lists the places the method explored, starting at the start and ending at the goal.",PASS,0.0,2026-12-17 09:39
-FT31,User features,test_nearest_parking_from_main_entrance,"The nearest parking from the Main entrance is Parking 1 (40 m), then Parking 2 and 3.",PASS,0.0,2026-12-17 09:39
-FT32,User features,test_nearest_matches_shortest_route,"Every ""nearest"" distance equals the shortest route found by Dijkstra.",PASS,0.001,2026-12-17 09:39
-FT33,User features,test_nearest_respects_closed_walkways,"With Main entrance – Parking 1 closed, no nearest distance gets shorter.",PASS,0.0,2026-12-17 09:39
-FT34,Data checks (loader),test_blocked_walkway_is_skipped,A walkway with blocked = TRUE is not used (N03-N04).,PASS,0.0,2026-12-17 09:39
-FT35,Data checks (loader),test_zero_distance_is_skipped,A walkway with distance 0 is not used (N07-N08).,PASS,0.0,2026-12-17 09:39
-FT36,Data checks (loader),test_missing_distance_is_skipped,A walkway without a distance is not used (N09-N10).,PASS,0.0,2026-12-17 09:39
-FT37,Data checks (loader),test_duplicate_keeps_first_walkway,"A duplicate walkway is skipped and the first one is kept (J01-N03: 100 m, not 50 m).",PASS,0.0,2026-12-17 09:39
-FT38,Data checks (loader),test_unknown_location_id_is_skipped,A walkway to an ID that is not in nodes.csv is not used.,PASS,0.005,2026-12-17 09:39
-FT39,Data checks (loader),test_negative_distance_and_self_loop_are_skipped,A negative distance and a walkway from a place to itself are not used.,PASS,0.005,2026-12-17 09:39
-FT40,Data checks (loader),test_consistent_variant_raises_short_walkways,In the consistent variant a walkway shorter than the straight line is raised to it.,PASS,0.007,2026-12-17 09:39
-FT41,Path-finding,test_named_route_is_shortest[T01],Named tests T01–T05: Dijkstra and A* return the expected shortest distance.,PASS,0.0,2026-12-17 09:39
-FT42,Path-finding,test_named_route_is_shortest[T02],Named tests T01–T05: Dijkstra and A* return the expected shortest distance.,PASS,0.001,2026-12-17 09:39
-FT43,Path-finding,test_named_route_is_shortest[T03],Named tests T01–T05: Dijkstra and A* return the expected shortest distance.,PASS,0.001,2026-12-17 09:39
-FT44,Path-finding,test_named_route_is_shortest[T04],Named tests T01–T05: Dijkstra and A* return the expected shortest distance.,PASS,0.001,2026-12-17 09:39
-FT45,Path-finding,test_named_route_is_shortest[T05],Named tests T01–T05: Dijkstra and A* return the expected shortest distance.,PASS,0.0,2026-12-17 09:39
-FT46,Path-finding,test_every_method_returns_a_valid_route,"All 4 methods return a route on all 741 pairs that starts, ends and moves only along walkways.",PASS,0.065,2026-12-17 09:39
-FT47,Path-finding,test_astar_equals_dijkstra_on_all_routes,A* finds the same shortest distance as Dijkstra on all 741 routes (KPI: 100%).,PASS,0.035,2026-12-17 09:39
-FT48,Path-finding,test_astar_never_explores_more_than_dijkstra,A* expands at most as many locations as Dijkstra on every route.,PASS,0.033,2026-12-17 09:39
-FT49,Path-finding,test_bfs_uses_fewest_walkways,BFS never uses more walkways than the shortest-distance route (it minimises steps).,PASS,0.025,2026-12-17 09:39
-FT50,Path-finding,test_no_method_is_shorter_than_dijkstra,No method returns a route shorter than Dijkstra's (Dijkstra is the reference).,PASS,0.106,2026-12-17 09:39
-FT51,Path-finding,test_walking_time_uses_80_m_per_min,Walking time = distance ÷ 80 m per minute (T01: 245 m = 3.1 min).,PASS,0.0,2026-12-17 09:39
+FT01,User interface,test_app_finds_default_route,"The app starts, finds Main entrance → 305 and recommends the A* route of 245 m.",PASS,0.508,2026-12-20 22:53
+FT02,User interface,test_app_warns_for_same_start_and_destination,Choosing the same start and destination shows a warning instead of an error.,PASS,0.302,2026-12-20 22:53
+FT03,User interface,test_app_closed_walkway_changes_route,Closing 814 – Roundabout in the app changes the recommended route to 367 m.,PASS,0.309,2026-12-20 22:53
+FT04,User interface,test_app_nearest_go_sets_destination,"Pressing ""Go"" next to the nearest parking makes it the destination.",PASS,0.212,2026-12-20 22:53
+FT05,Data integrity,test_nodes_have_required_columns_and_unique_ids,"nodes.csv has id, name, type, lat, lon and every ID is unique.",PASS,0.028,2026-12-20 22:53
+FT06,Data integrity,test_node_types_and_coordinates_are_valid,Every location has a known type and coordinates on the SEEU campus.,PASS,0.001,2026-12-20 22:53
+FT07,Data integrity,test_edge_ids_exist_in_nodes,Every from/to ID in edges.csv exists in nodes.csv.,PASS,0.001,2026-12-20 22:53
+FT08,Data integrity,test_edge_weights_are_valid,Every walkway has a numeric distance greater than 0.,PASS,0.0,2026-12-20 22:53
+FT09,Data integrity,test_blocked_values_are_true_or_false,The blocked column only contains TRUE or FALSE.,PASS,0.008,2026-12-20 22:53
+FT10,Data integrity,test_no_duplicate_or_self_walkways,No walkway appears twice (in either direction) and none connects a place to itself.,PASS,0.005,2026-12-20 22:53
+FT11,Data integrity,test_no_walkway_skipped_when_loading,Loading the real data skips no walkway (all data checks pass).,PASS,0.0,2026-12-20 22:53
+FT12,Data integrity,test_graph_is_connected,Every location can be reached from every other location (1 connected group).,PASS,0.0,2026-12-20 22:53
+FT13,Data integrity,test_no_walkway_shorter_than_straight_line,No walkway is shorter than the straight line between its points (regression test for the Week 5 fix).,PASS,0.001,2026-12-20 22:53
+FT14,Data integrity,test_dataset_size,The demonstration dataset has 39 locations and 55 walkways.,PASS,0.0,2026-12-20 22:53
+FT15,Edge cases,test_same_start_and_destination,"Same start and destination gives ""You are already there (0 m)."" and no search.",PASS,0.0,2026-12-20 22:53
+FT16,Edge cases,test_unknown_location[N99-J01],"An unknown or empty location ID gives ""Error: location not found."".",PASS,0.0,2026-12-20 22:53
+FT17,Edge cases,test_unknown_location[J01-N99],"An unknown or empty location ID gives ""Error: location not found."".",PASS,0.0,2026-12-20 22:53
+FT18,Edge cases,test_unknown_location[-J01],"An unknown or empty location ID gives ""Error: location not found."".",PASS,0.0,2026-12-20 22:53
+FT19,Edge cases,test_disconnected_location_has_no_route,"A location without walkways gives ""No route found."" and every method returns no path.",PASS,0.001,2026-12-20 22:53
+FT20,Edge cases,test_route_ignores_blocked_walkway,"When a walkway is blocked, routes avoid it and A* still matches Dijkstra.",PASS,0.004,2026-12-20 22:53
+FT21,Edge cases,test_valid_input_returns_all_four_methods,"A valid request returns a result for BFS, DFS, Dijkstra and A*.",PASS,0.001,2026-12-20 22:53
+FT22,User features,test_closed_walkway_gives_new_route,Closing 814 – Roundabout changes Main entrance → 305 from 245 m to a 367 m detour.,PASS,0.0,2026-12-20 22:53
+FT23,User features,test_closed_walkway_direction_does_not_matter,A closed walkway is closed in both directions (814 – Roundabout = Roundabout – 814).,PASS,0.0,2026-12-20 22:53
+FT24,User features,test_closing_the_only_walkway_gives_no_route,"Closing the only walkway to a dead end (Roundabout – 813) gives ""No route found."".",PASS,0.001,2026-12-20 22:53
+FT25,User features,test_avoided_place_is_not_on_the_route,"An avoided place (814) never appears on the route, and A* still equals Dijkstra.",PASS,0.0,2026-12-20 22:53
+FT26,User features,test_start_and_destination_cannot_be_avoided,"Avoiding the start or destination is ignored, so a route is still found.",PASS,0.0,2026-12-20 22:53
+FT27,User features,test_walking_speed_changes_time[60-4.1],"Walking time follows the chosen speed (245 m: slow 4.1, normal 3.1, fast 2.5 min).",PASS,0.0,2026-12-20 22:53
+FT28,User features,test_walking_speed_changes_time[80-3.1],"Walking time follows the chosen speed (245 m: slow 4.1, normal 3.1, fast 2.5 min).",PASS,0.001,2026-12-20 22:53
+FT29,User features,test_walking_speed_changes_time[100-2.5],"Walking time follows the chosen speed (245 m: slow 4.1, normal 3.1, fast 2.5 min).",PASS,0.0,2026-12-20 22:53
+FT30,User features,test_search_order_is_recorded,"Each result lists the places the method explored, starting at the start and ending at the goal.",PASS,0.0,2026-12-20 22:53
+FT31,User features,test_nearest_parking_from_main_entrance,"The nearest parking from the Main entrance is Parking 1 (40 m), then Parking 2 and 3.",PASS,0.0,2026-12-20 22:53
+FT32,User features,test_nearest_matches_shortest_route,"Every ""nearest"" distance equals the shortest route found by Dijkstra.",PASS,0.002,2026-12-20 22:53
+FT33,User features,test_nearest_respects_closed_walkways,"With Main entrance – Parking 1 closed, no nearest distance gets shorter.",PASS,0.0,2026-12-20 22:53
+FT34,Data checks (loader),test_blocked_walkway_is_skipped,A walkway with blocked = TRUE is not used (N03-N04).,PASS,0.0,2026-12-20 22:53
+FT35,Data checks (loader),test_zero_distance_is_skipped,A walkway with distance 0 is not used (N07-N08).,PASS,0.0,2026-12-20 22:53
+FT36,Data checks (loader),test_missing_distance_is_skipped,A walkway without a distance is not used (N09-N10).,PASS,0.0,2026-12-20 22:53
+FT37,Data checks (loader),test_duplicate_keeps_first_walkway,"A duplicate walkway is skipped and the first one is kept (J01-N03: 100 m, not 50 m).",PASS,0.0,2026-12-20 22:53
+FT38,Data checks (loader),test_unknown_location_id_is_skipped,A walkway to an ID that is not in nodes.csv is not used.,PASS,0.003,2026-12-20 22:53
+FT39,Data checks (loader),test_negative_distance_and_self_loop_are_skipped,A negative distance and a walkway from a place to itself are not used.,PASS,0.004,2026-12-20 22:53
+FT40,Data checks (loader),test_consistent_variant_raises_short_walkways,In the consistent variant a walkway shorter than the straight line is raised to it.,PASS,0.003,2026-12-20 22:53
+FT41,Path-finding,test_named_route_is_shortest[T01],Named tests T01–T05: Dijkstra and A* return the expected shortest distance.,PASS,0.0,2026-12-20 22:53
+FT42,Path-finding,test_named_route_is_shortest[T02],Named tests T01–T05: Dijkstra and A* return the expected shortest distance.,PASS,0.001,2026-12-20 22:53
+FT43,Path-finding,test_named_route_is_shortest[T03],Named tests T01–T05: Dijkstra and A* return the expected shortest distance.,PASS,0.0,2026-12-20 22:53
+FT44,Path-finding,test_named_route_is_shortest[T04],Named tests T01–T05: Dijkstra and A* return the expected shortest distance.,PASS,0.001,2026-12-20 22:53
+FT45,Path-finding,test_named_route_is_shortest[T05],Named tests T01–T05: Dijkstra and A* return the expected shortest distance.,PASS,0.0,2026-12-20 22:53
+FT46,Path-finding,test_every_method_returns_a_valid_route,"All 4 methods return a route on all 741 pairs that starts, ends and moves only along walkways.",PASS,0.071,2026-12-20 22:53
+FT47,Path-finding,test_astar_equals_dijkstra_on_all_routes,A* finds the same shortest distance as Dijkstra on all 741 routes (KPI: 100%).,PASS,0.035,2026-12-20 22:53
+FT48,Path-finding,test_astar_never_explores_more_than_dijkstra,A* expands at most as many locations as Dijkstra on every route.,PASS,0.03,2026-12-20 22:53
+FT49,Path-finding,test_bfs_uses_fewest_walkways,BFS never uses more walkways than the shortest-distance route (it minimises steps).,PASS,0.03,2026-12-20 22:53
+FT50,Path-finding,test_no_method_is_shorter_than_dijkstra,No method returns a route shorter than Dijkstra's (Dijkstra is the reference).,PASS,0.074,2026-12-20 22:53
+FT51,Path-finding,test_walking_time_uses_80_m_per_min,Walking time = distance ÷ 80 m per minute (T01: 245 m = 3.1 min).,PASS,0.0,2026-12-20 22:53
