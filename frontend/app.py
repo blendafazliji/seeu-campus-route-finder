@@ -41,7 +41,6 @@ ALGO = {  # colour and short description for each method
     "BFS":      {"hex": "#f29900", "desc": "Non-AI baseline – fewest walkways, ignores the metres."},
     "DFS":      {"hex": "#9334e6", "desc": "Goes deep along one path first – finds a route, often a long one."},
 }
-ICON = {"building": "🏛️", "junction": "🔀", "parking": "🅿️"}
 
 st.set_page_config(page_title="SEEU Campus Route Finder", page_icon="🧭", layout="wide",
                    initial_sidebar_state="collapsed")
@@ -100,7 +99,7 @@ st.markdown(f"""
   .brand h1 {{font-size:1.1rem;}}
   .brand p {{display:none;}}
   .st-key-map_desktop {{display:none;}}
-  .st-key-map_mobile {{display:block; margin:10px -0.6rem 0;}}
+  .st-key-map_mobile {{display:block; margin-top:10px;}}
   /* keep the Swap / Methods / Options buttons in one row on a phone */
   .st-key-chips [data-testid="stHorizontalBlock"] {{flex-direction:row !important; flex-wrap:nowrap !important; gap:6px;}}
   .st-key-chips [data-testid="stColumn"] {{width:auto !important; flex:1 1 0 !important; min-width:0 !important;}}
@@ -117,7 +116,7 @@ st.markdown("""<div class="brand"><div class="logo">🧭</div><div>
 </div></div>""", unsafe_allow_html=True)
 
 options = sorted(CG.nodes, key=lambda n: names[n].lower())
-label = lambda n: f"{ICON.get(types.get(n), '📍')}  {names[n]}"
+label = lambda n: names[n]
 st.session_state.setdefault("start", "J01" if "J01" in options else options[0])
 st.session_state.setdefault("goal", "N05" if "N05" in options else options[1])
 
@@ -140,21 +139,21 @@ with panel:
         with st.container(key="chips"):
             b1, b2, b3 = st.columns(3)
             b1.button("⇅ Swap", on_click=swap, help="Swap start and destination", width="stretch")
-            with b2.popover("⚙️ Methods", width="stretch"):
+            with b2.popover("Methods", width="stretch"):
                 chosen = [a for a in ALGO if st.checkbox(f"{a} – {ROLE[a]}", value=True)]
                 if CG.skipped:
                     st.caption(f"{len(CG.skipped)} walkways skipped by the data checks:")
                     for a, b, reason in CG.skipped:
                         st.caption(f"{a} – {b}: {reason}")
-            with b3.popover("🛠️ Options", width="stretch"):
-                closed_labels = st.multiselect("🚧 Close walkways", sorted(EDGE_LABEL), placeholder="e.g. construction",
+            with b3.popover("Options", width="stretch"):
+                closed_labels = st.multiselect("Close walkways", sorted(EDGE_LABEL), placeholder="e.g. construction",
                                                help="Closed walkways are not used; the route changes immediately.")
-                avoid = st.multiselect("⛔ Avoid places", [n for n in options if n not in (start, goal)],
+                avoid = st.multiselect("Avoid places", [n for n in options if n not in (start, goal)],
                                        format_func=lambda n: names[n], placeholder="e.g. a crowded building",
                                        help="The route will not pass through these places.")
-                speed_name = st.select_slider("🚶 Walking speed", ["Slow", "Normal", "Fast"], value="Normal",
+                speed_name = st.select_slider("Walking speed", ["Slow", "Normal", "Fast"], value="Normal",
                                               help="Slow 60, normal 80, fast 100 metres per minute.")
-                show_search = st.selectbox("🔍 Show search of", ["Off"] + list(ALGO), index=0,
+                show_search = st.selectbox("Show search of", ["Off"] + list(ALGO), index=0,
                                            help="Highlights every place the method explored, numbered in order.")
 
 closed = [EDGE_LABEL[l] for l in closed_labels]
@@ -206,7 +205,7 @@ def campus_map(results, height):
                              showlegend=False))
     if closed:
         xs, ys = line_xy(closed)
-        fig.add_trace(go.Scatter(x=xs, y=ys, mode="lines", name="🚧 closed",
+        fig.add_trace(go.Scatter(x=xs, y=ys, mode="lines", name="closed walkway",
                                  line=dict(color="#d93025", width=6, dash="dot"), hoverinfo="name"))
     shown = next((r for r in results if r["algorithm"] == show_search), None)
     if shown:
@@ -216,22 +215,21 @@ def campus_map(results, height):
                                  textfont=dict(color="white", size=10),
                                  marker=dict(size=20, color=ALGO[show_search]["hex"], opacity=.9,
                                              line=dict(color="white", width=2)),
-                                 name=f"🔍 {show_search} explored {shown['expanded']}",
+                                 name=f"{show_search} explored {shown['expanded']}",
                                  customdata=[names[n] for n in ex],
                                  hovertemplate="%{customdata} · explored as no. %{text}<extra></extra>"))
     if avoid:
         fig.add_trace(go.Scatter(x=[XY[n][0] for n in avoid], y=[XY[n][1] for n in avoid], mode="markers",
                                  marker=dict(size=22, color="rgba(217,48,37,.15)", symbol="x",
                                              line=dict(color="#d93025", width=2)),
-                                 name="⛔ avoided", customdata=[names[n] for n in avoid],
+                                 name="avoided", customdata=[names[n] for n in avoid],
                                  hovertemplate="%{customdata} (avoided)<extra></extra>"))
     # start = white circle with dark ring, destination = red pin (like a maps app)
     fig.add_trace(go.Scatter(x=[XY[start][0]], y=[XY[start][1]], mode="markers",
                              marker=dict(size=18, color="white", line=dict(color=TEAL, width=5)),
                              hovertemplate=f"Start: {names[start]}<extra></extra>", showlegend=False))
-    fig.add_trace(go.Scatter(x=[XY[goal][0]], y=[XY[goal][1]], mode="markers+text", text=["📍"],
-                             textposition="top center", textfont=dict(size=26),
-                             marker=dict(size=10, color="#d93025", line=dict(color="white", width=2)),
+    fig.add_trace(go.Scatter(x=[XY[goal][0]], y=[XY[goal][1]], mode="markers",
+                             marker=dict(size=18, color="#d93025", line=dict(color="white", width=3)),
                              hovertemplate=f"Destination: {names[goal]}<extra></extra>", showlegend=False))
     xs_all = [x for x, _ in XY.values()]
     ys_all = [y for _, y in XY.values()]
@@ -283,26 +281,26 @@ with panel:
             if i:
                 walked += CG.weight(rec["path"][i - 1], n)
             cls = "a" if i == 0 else "b" if i == len(rec["path"]) - 1 else ""
-            steps += (f'<div class="step {cls}">{ICON.get(types.get(n), "📍")} {names[n]}'
+            steps += (f'<div class="step {cls}">{names[n]}'
                       f'<span class="d">{walked:.0f} m</span></div>')
         st.markdown(f"""<div class="card">
-          <div class="sect" style="margin-top:0">✅ Recommended route · {rec['algorithm']}</div>
+          <div class="sect" style="margin-top:0">Recommended route · {rec['algorithm']}</div>
           <div class="head">{rec['minutes']} min<span>({rec['distance_m']:.0f} m · {rec['walkways']} walkways)</span></div>
           <div class="sub">{names[start]} → {names[goal]}</div>
           {steps}</div>""", unsafe_allow_html=True)
 
         notes = []
         if closed:
-            notes.append(f"🚧 {len(closed)} walkway(s) closed")
+            notes.append(f"{len(closed)} walkway(s) closed")
         if avoid:
-            notes.append("⛔ avoiding " + ", ".join(names[n] for n in avoid))
+            notes.append("avoiding " + ", ".join(names[n] for n in avoid))
         if speed != WALK_SPEED_M_PER_MIN:
-            notes.append(f"🚶 {speed_name.lower()} walking ({speed} m/min)")
+            notes.append(f"{speed_name.lower()} walking ({speed} m/min)")
         if notes:
             st.info(" · ".join(notes))
 
     # ---------- nearest ... ----------
-    st.markdown(f'<div class="sect">📍 Nearest from {names[start]}</div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="sect">Nearest from {names[start]}</div>', unsafe_allow_html=True)
     category = st.selectbox("Find the nearest", list(CATEGORIES), label_visibility="collapsed")
     near = nearest(CG, start, category, closed=closed, speed=speed)
     if not near:
@@ -315,7 +313,7 @@ with panel:
                       on_click=lambda n=hit["id"]: st.session_state.update(goal=n))
 
     # ---------- how it works ----------
-    with st.expander("ℹ️ How do the four methods differ?"):
+    with st.expander("How do the four methods differ?"):
         st.markdown("".join(f'<div class="method"><span class="dot" style="background:{v["hex"]}"></span>'
                             f'<div><b>{a}</b> – {v["desc"]}</div></div>' for a, v in ALGO.items()),
                     unsafe_allow_html=True)
