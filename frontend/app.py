@@ -47,7 +47,8 @@ st.set_page_config(page_title="SEEU Campus Route Finder", page_icon="🧭", layo
 st.markdown(f"""
 <style>
 #MainMenu, footer {{visibility: hidden;}}
-.block-container {{padding-top: 2.8rem; padding-bottom: 1.2rem; max-width: 1500px;}}
+header[data-testid="stHeader"] {{background: transparent;}}
+.block-container {{padding-top: 4.2rem; padding-bottom: 1.2rem; max-width: 1500px;}}
 .brand {{display:flex; align-items:center; gap:10px; margin-bottom: 10px;}}
 .brand .logo {{background:{BLUE}; color:white; border-radius:50%; width:38px; height:38px; flex:none;
                display:flex; align-items:center; justify-content:center; font-size:19px;}}
@@ -95,7 +96,7 @@ st.markdown(f"""
 .appfoot a {{color:{BLUE};}}
 .st-key-map_mobile {{display:none;}}
 @media (max-width: 640px) {{
-  .block-container {{padding-top: 2.2rem; padding-left: .6rem; padding-right: .6rem;}}
+  .block-container {{padding-top: 4rem; padding-left: .6rem; padding-right: .6rem;}}
   .brand h1 {{font-size:1.1rem;}}
   .brand p {{display:none;}}
   .st-key-map_desktop {{display:none;}}
